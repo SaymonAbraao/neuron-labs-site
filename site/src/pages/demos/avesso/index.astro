@@ -1,0 +1,159 @@
+---
+import './avesso.css';
+import campanha from './ativos/campanha.webp?url';
+import campanhaPanoramica from './ativos/campanha-panoramica.webp?url';
+import { moeda, pecas, tamanhos } from './_catalogo';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avesso · Camisetas autorais | Demonstração</title>
+    <meta name="description" content="Explore a coleção fictícia da Avesso. Escolha uma camiseta, veja suas variações e experimente a sacola de demonstração." />
+    <meta name="theme-color" content="#f3efe5" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2382282b'/%3E%3Cpath fill='%23f3efe5' d='M24 12h16l14 40H42l-3-9H25l-3 9H10zm8 9-4 12h8z'/%3E%3C/svg%3E" />
+  </head>
+  <body class="avesso" id="inicio">
+    <a class="av-pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header>
+      <div class="av-contexto">
+        <div class="av-contexto-miolo">
+          <span>Loja fictícia</span>
+          <a href="/#vitrine-avesso">Voltar à vitrine</a>
+        </div>
+      </div>
+      <div class="av-barra">
+        <a class="av-marca" href="#inicio" aria-label="Avesso, início">AVESSO.</a>
+        <nav aria-label="Loja Avesso">
+          <a href="#colecao">Coleção</a>
+          <a href="#sacola">Sacola (<span data-contagem>0</span>)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="av-hero" aria-labelledby="av-titulo">
+        <div class="av-abertura">
+          <h1 id="av-titulo"><span>Do outro lado</span> <span>do <em>básico.</em></span></h1>
+          <p>Camisetas de algodão com estampas autorais e modelagem solta.</p>
+          <a class="av-acao" href="#colecao">
+            Ver coleção
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h24m-8-8 8 8-8 8" /></svg>
+          </a>
+        </div>
+        <picture class="av-campanha">
+          <source media="(max-width: 48rem)" srcset={campanha} />
+          <img src={campanhaPanoramica} width="1680" height="731" alt="Camiseta vinho Contraturno, com estampa de órbitas em creme" fetchpriority="high" />
+        </picture>
+      </section>
+
+      <section id="colecao" class="av-colecao" aria-labelledby="av-colecao-titulo">
+        <h2 id="av-colecao-titulo">A coleção</h2>
+        <ul class="av-produtos">
+          {pecas.map((peca) => (
+            <li>
+              <a class="av-produto" href={`#ficha-${peca.id}`} data-peca-link={peca.id}>
+                <img src={peca.cores[0].foto} width="512" height="512" alt={`Camiseta ${peca.nome} na cor ${peca.cores[0].nome}`} loading="lazy" />
+                <span class="av-produto-legenda">
+                  <span class="av-produto-nome">{peca.nome}</span>
+                  <span>{moeda.format(peca.preco)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div id="ficha" class="av-compra">
+        <section class="av-fichas" aria-label="Detalhes da peça">
+          {pecas.map((peca) => (
+            <article id={`ficha-${peca.id}`} class="av-ficha" data-ficha={peca.id} aria-labelledby={`nome-${peca.id}`} tabindex="-1">
+              <img class="av-foto-peca" src={peca.cores[0].foto} width="512" height="512" alt={`Camiseta ${peca.nome} na cor ${peca.cores[0].nome}`} data-foto-peca loading="lazy" />
+              <div class="av-detalhes">
+                <h2 id={`nome-${peca.id}`}>{peca.nome}</h2>
+                <p class="av-preco">{moeda.format(peca.preco)}</p>
+                <p class="av-descricao">{peca.descricao}</p>
+                <form data-pedido={peca.id} hidden>
+                  <fieldset>
+                    <legend>Cor</legend>
+                    <div class="av-opcoes">
+                      {peca.cores.map((cor, indice) => (
+                        <label class="av-variante av-cor">
+                          <input type="radio" name="cor" value={cor.nome} data-foto={cor.foto} checked={indice === 0} />
+                          <span>
+                            <i style={`--amostra: ${cor.amostra}`} aria-hidden="true"></i>
+                            {cor.nome}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend>Tamanho</legend>
+                    <div class="av-opcoes">
+                      {tamanhos.map((tamanho) => (
+                        <label class="av-variante av-tamanho">
+                          <input type="radio" name="tamanho" value={tamanho} required />
+                          <span>{tamanho}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <button class="av-acao av-adicionar" type="submit">
+                    Adicionar à sacola
+                    <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h24m-8-8 8 8-8 8" /></svg>
+                  </button>
+                  <p class="av-status" data-status role="status"></p>
+                  <a class="av-link-sacola" href="#sacola" data-ver-sacola hidden>Ver sacola</a>
+                </form>
+              </div>
+            </article>
+          ))}
+          <noscript><p>Ative o JavaScript para trocar a cor e testar a sacola de demonstração.</p></noscript>
+        </section>
+
+        <section id="sacola" class="av-sacola" aria-labelledby="av-sacola-titulo" tabindex="-1">
+          <div class="av-sacola-cabecalho">
+            <h2 id="av-sacola-titulo">Sacola <span aria-hidden="true">(<span data-contagem>0</span>)</span></h2>
+          </div>
+          <div class="av-sacola-conteudo">
+            <p data-vazio>Sua sacola está vazia.</p>
+            <ul class="av-itens" data-itens></ul>
+            <div class="av-subtotal" data-subtotal hidden>
+              <span>Subtotal</span>
+              <strong data-valor></strong>
+            </div>
+            <p class="av-nota">Sacola de demonstração, sem pagamento.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="av-rodape">
+      <a class="av-marca" href="#inicio" aria-label="Avesso, início">AVESSO.</a>
+      <p>Loja fictícia criada pela Neuron Labs.</p>
+      <a href="/#vitrine-avesso">Voltar à vitrine</a>
+    </footer>
+
+    <template id="av-item">
+      <li>
+        <div class="av-item-nome">
+          <strong data-nome></strong>
+          <span data-preco></span>
+        </div>
+        <p data-variante></p>
+        <button type="button" data-remover>Remover</button>
+      </li>
+    </template>
+
+    <script>
+      import './_sacola';
+    </script>
+  </body>
+</html>

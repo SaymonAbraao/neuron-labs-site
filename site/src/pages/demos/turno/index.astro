@@ -1,0 +1,152 @@
+---
+import './turno.css';
+import foto from './barbearia.webp?url';
+import fotoMobile from './barbearia-mobile.webp?url';
+import favicon from './marca.svg?url';
+import licencaFonte from './Anton-OFL.txt?url';
+
+const servicos = [
+  { id: 'corte', nome: 'Corte', descricao: 'Tesoura ou máquina, com acabamento de nuca e finalização.', minutos: 40, preco: 70 },
+  { id: 'barba', nome: 'Barba', descricao: 'Modelagem, contorno na navalha e toalha quente.', minutos: 30, preco: 50 },
+  { id: 'combo', nome: 'Corte + barba', descricao: 'Cabelo e barba acertados em uma só visita.', minutos: 70, preco: 110 }
+];
+const preco = (valor: number) => `R$ ${valor}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f1d1a" />
+    <meta name="robots" content="noindex" />
+    <title>Turno Barbearia · Demonstração | Neuron Labs</title>
+    <meta name="description" content="Conheça a Turno, uma barbearia fictícia. Explore os serviços, escolha uma data e simule um agendamento." />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+  </head>
+  <body class="turno">
+    <a class="turno-pular" href="#conteudo-turno">Pular para o conteúdo</a>
+    <header>
+      <div class="turno-contexto">
+        <div class="turno-largura turno-contexto-conteudo">
+          <a href="/#vitrine-turno">← Voltar à vitrine</a>
+          <span>Demonstração fictícia</span>
+        </div>
+      </div>
+      <div class="turno-cabecalho">
+        <div class="turno-largura turno-cabecalho-conteudo">
+          <a class="turno-marca" href="#conteudo-turno" aria-label="Turno Barbearia, início">TURNO<span>.</span></a>
+          <nav aria-label="Menu da Turno">
+            <a href="#servicos">Serviços</a>
+            <a class="turno-nav-agendar" href="#agendar">Agendar</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo-turno" tabindex="-1">
+      <section class="turno-abertura" aria-labelledby="turno-titulo">
+        <div class="turno-abertura-conteudo">
+          <h1 id="turno-titulo">
+            <span>Corte.</span>
+            <span>Barba.</span>
+            <span>Seu turno.</span>
+          </h1>
+          <p>Escolha seu serviço e veja os horários disponíveis.</p>
+          <a class="turno-acao" href="#agendar">
+            Escolher horário
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <picture class="turno-foto">
+          <source media="(max-width: 680px)" srcset={fotoMobile} />
+          <img src={foto} alt="Barbeiro usando uma máquina de corte no cabelo de um cliente, junto ao espelho da barbearia" width="1440" height="960" fetchpriority="high" />
+        </picture>
+      </section>
+
+      <section class="turno-servicos" id="servicos" tabindex="-1" aria-labelledby="turno-servicos-titulo">
+        <div class="turno-largura turno-colunas">
+          <h2 id="turno-servicos-titulo">O que vai<br />ser <span>hoje?</span></h2>
+          <ul class="turno-lista" role="list">
+            {servicos.map((servico) => (
+              <li>
+                <h3>{servico.nome}</h3>
+                <p>{servico.descricao}</p>
+                <span>{servico.minutos} min</span>
+                <strong>{preco(servico.preco)}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="turno-agendamento" id="agendar" tabindex="-1" aria-labelledby="turno-agendar-titulo">
+        <div class="turno-largura turno-colunas">
+          <div>
+            <h2 id="turno-agendar-titulo">Reserve<br />seu turno</h2>
+            <p id="turno-aviso">Agendamento simulado. Escolha um serviço, uma data e um horário para ver a confirmação fictícia.</p>
+          </div>
+
+          <form class="turno-formulario" id="turno-formulario" aria-describedby="turno-aviso" hidden>
+            <div class="turno-campo">
+              <label for="turno-servico">Serviço</label>
+              <select id="turno-servico" name="servico" required>
+                <option value="">Selecione um serviço</option>
+                {servicos.map((servico) => (
+                  <option
+                    value={servico.id}
+                    data-nome={servico.nome}
+                    data-minutos={servico.minutos}
+                    data-preco={preco(servico.preco)}
+                  >
+                    {servico.nome} · {servico.minutos} min · {preco(servico.preco)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <fieldset>
+              <legend>Data</legend>
+              <div class="turno-opcoes turno-dias" id="turno-dias"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Horário</legend>
+              <p class="turno-instrucao" id="turno-instrucao">Escolha o serviço e a data para ver os horários.</p>
+              <div class="turno-opcoes turno-horarios" id="turno-horarios"></div>
+            </fieldset>
+            <button class="turno-acao turno-confirmar" type="submit">Simular agendamento</button>
+            <p class="turno-mensagem" id="turno-status" role="status"></p>
+          </form>
+
+          <div class="turno-confirmacao" id="turno-resultado" hidden>
+            <h3 id="turno-confirmacao-titulo" tabindex="-1">Agendamento simulado</h3>
+            <dl>
+              <div><dt>Serviço</dt><dd id="turno-resumo-servico"></dd></div>
+              <div><dt>Data e horário</dt><dd id="turno-resumo-data"></dd></div>
+              <div><dt>Duração e valor</dt><dd id="turno-resumo-valor"></dd></div>
+            </dl>
+            <p>Nenhuma reserva foi feita.</p>
+            <button class="turno-acao turno-nova" id="turno-nova" type="button">Fazer outra simulação</button>
+          </div>
+
+          <p id="turno-sem-js">Ative o JavaScript para testar a escolha de data e horário.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="turno-rodape">
+      <div class="turno-largura turno-rodape-conteudo">
+        <span class="turno-marca">TURNO<span>.</span></span>
+        <div class="turno-rodape-links">
+          <a href="/#vitrine-turno">Voltar à vitrine Neuron Labs</a>
+          <a href={licencaFonte}>Licença da fonte</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import './_agendamento';
+    </script>
+  </body>
+</html>
