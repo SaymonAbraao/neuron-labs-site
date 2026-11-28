@@ -1,0 +1,54 @@
+---
+import logo from '../../estudos/ativos/neuron-labs-logo.png?url';
+const links = [
+  ['Demonstração', '#demonstracao'],
+  ['Serviços', '#servicos'],
+  ['Processo', '#processo'],
+  ['Sobre', '#sobre']
+];
+---
+<a class="skip" href="#oferta">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <a class="marca" aria-label="Neuron Labs, início" href="#inicio"><img src={logo} width="1935" height="658" alt="Neuron Labs" /></a>
+  <nav aria-label="Principal">
+    <div class="links-largos">{links.map(([texto, href]) => <a href={href}>{texto}</a>)}</div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="links-menu">{links.map(([texto, href]) => <a href={href}>{texto}</a>)}</div>
+    </details>
+    <a href="#contato">Meu projeto</a>
+  </nav>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+  const gatilho = menu.querySelector('summary')!;
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      gatilho.focus();
+    }
+  });
+  menu.addEventListener('click', event => {
+    const link = event.target instanceof Element && event.target.closest('a');
+    if (link) {
+      menu.open = false;
+      document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+</script>
+<style>
+  .links-largos { display:flex; gap:clamp(1.25rem,2.6vw,3rem); }
+  .menu { display:none; position:relative; z-index:8; }
+  @media(max-width:760px) {
+    .links-largos { display:none; }
+    .menu { display:block; }
+    summary { cursor:pointer; padding:.75rem .3rem; min-height:44px; font-weight:560; font-size:.88rem; }
+    .links-menu { position:absolute; top:100%; right:0; width:max-content; display:grid; padding:.5rem 1.25rem; background:var(--warm); color:var(--navy); border:1px solid var(--navy); }
+  }
+</style>

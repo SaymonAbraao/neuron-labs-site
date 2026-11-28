@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Abertura from '../components/Abertura.astro';
+import Editorial from '../components/Editorial.astro';
+---
+<Base>
+  <Cabecalho />
+  <main class="experiencia">
+    <Abertura />
+    <Editorial />
+  </main>
+  <footer class="rodape">
+    <span>Neuron Labs</span>
+    <a href="#inicio">Voltar ao início ↑</a>
+  </footer>
+</Base>
+<script>
+  import '../scripts/montagem';
+  import '../scripts/pressao';
+  import '../scripts/briefing';
+</script>
+<style>
+  .rodape { display:flex; justify-content:space-between; align-items:center; padding:1rem var(--gutter); color:var(--warm); background:var(--navy); border-top:1px solid #71788a; font-size:.92rem; }
+  .rodape a { display:inline-flex; align-items:center; min-height:44px; }
+  .rodape a:hover { text-decoration:underline; }
+</style>

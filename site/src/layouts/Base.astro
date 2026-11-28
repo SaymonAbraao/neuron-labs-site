@@ -1,0 +1,35 @@
+---
+import '../styles/abertura.css';
+import fonte from '../../estudos/ativos/InterVariable.woff2?url';
+import icone from '../../estudos/montagem/icone.png?url';
+
+const titulo = 'Neuron Labs · Sites sob medida para empresas';
+const descricao = 'Sites institucionais, catálogos e páginas de serviços sob medida. Conheça o processo da Neuron Labs e explore uma demonstração de catálogo de mobiliário.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#145ea8" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Neuron Labs" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <link rel="icon" type="image/png" href={icone} />
+    <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin="anonymous" />
+    <script is:inline>
+      if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('preparar');
+        setTimeout(() => document.documentElement.classList.remove('preparar'), 5500);
+      }
+    </script>
+  </head>
+  <body id="inicio">
+    <slot />
+  </body>
+</html>
