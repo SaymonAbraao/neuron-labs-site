@@ -1,0 +1,107 @@
+---
+import '../styles/servicos.css';
+import planta from '../assets/planta-linha.webp?url';
+import { colecao } from '../data/colecao';
+
+const exemplos = [
+  { id: 'institucional', nome: 'Site institucional', entrega: 'Sua empresa recebe páginas para explicar cada serviço e um pedido de orçamento que já identifica o projeto escolhido.' },
+  { id: 'catalogo', nome: 'Catálogo de produtos', entrega: 'Cada produto ganha uma ficha com fotos e detalhes. O pedido de orçamento já chega com a peça especificada.' },
+  { id: 'sistema', nome: 'Sistemas web', entrega: 'Desenhamos sob consulta um painel para a sua operação. A equipe acompanha cada pedido e movimenta a fila por etapa.' },
+];
+const projetos = [
+  { id: 'interiores', tipo: 'Residencial', nome: 'Interiores residenciais', descricao: 'Distribuição dos ambientes, iluminação e mobiliário para a rotina da casa.', escopo: 'Layout dos ambientes, iluminação e especificação de mobiliário.' },
+  { id: 'comercial', tipo: 'Comercial', nome: 'Espaços comerciais', descricao: 'Organização de lojas e escritórios para receber clientes e facilitar o trabalho da equipe.', escopo: 'Fluxo de clientes, áreas de atendimento e postos de trabalho.' },
+];
+const idsDasPecas = { 'Mesa Arco': 'arco', 'Banco Dobra': 'dobra' } as const;
+const produtos = [...colecao].reverse().map(peca => ({ ...peca, id: idsDasPecas[peca.nome] }));
+const pedidos = [
+  { nome: 'Amostra de madeira', iniciado: false },
+  { nome: 'Desenho do aparador', iniciado: false },
+  { nome: 'Acabamento do banco', iniciado: true },
+];
+---
+
+<section class="sv" id="servicos" tabindex="-1" aria-labelledby="titulo-servicos">
+  <div class="sv-layout">
+    <div class="sv-indice">
+      <h2 id="titulo-servicos">Serviços</h2>
+      {exemplos.map(({ id, entrega }) => <p id={'entrega-' + id}>{entrega}</p>)}
+      <fieldset class="sv-escolha" data-escolha hidden>
+        <legend class="sv-sr">Escolha uma demonstração</legend>
+        {exemplos.map(({ id, nome }, i) => (
+          <label>
+            <input type="radio" name="exemplo-servicos" aria-controls={'exemplo-' + id + ' entrega-' + id} checked={i === 0} />
+            <span>{nome}{id === 'sistema' && <small>Sob consulta</small>}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+    <div class="sv-palco">
+      <p class="sv-legenda">Demonstrações fictícias</p>
+
+      <article id="exemplo-institucional" class="sv-painel sv-linha" aria-label="Site institucional do estúdio fictício Linha">
+        <header class="sv-cab"><h3>linha.</h3><span>Arquitetura</span></header>
+        <div class="sv-linha-miolo">
+          <img class="sv-planta" src={planta} width="800" height="800" alt="Planta ilustrada de um ateliê com pátio interno." loading="lazy" decoding="async" />
+          <div class="sv-linha-conteudo">
+            <label class="sv-campo" data-escolha hidden>
+              <span>Escolha o serviço</span>
+              <select name="projeto-linha">
+                {projetos.map(({ id, tipo }) => <option value={'linha-' + id}>{tipo}</option>)}
+              </select>
+            </label>
+            {projetos.map(({ id, nome, descricao, escopo }) => (
+              <div class="sv-ficha" id={'linha-' + id}>
+                <h4>{nome}</h4>
+                <p>{descricao}</p>
+                <details class="sv-pedido">
+                  <summary>Simular orçamento</summary>
+                  <div><strong>Pedido simulado · {nome}</strong><p>{escopo}</p></div>
+                </details>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article id="exemplo-catalogo" class="sv-painel sv-vao" aria-label="Catálogo do estúdio fictício Vão">
+        <header class="sv-cab"><h3>Vão</h3><span>Catálogo de objetos</span></header>
+        <fieldset class="sv-pecas" data-escolha hidden>
+          <legend class="sv-sr">Escolha uma peça do catálogo</legend>
+          {produtos.map(({ id, nome }, i) => (
+            <label><input type="radio" name="peca-servicos" aria-controls={'catalogo-' + id} checked={i === 0} /><span>{nome}</span></label>
+          ))}
+        </fieldset>
+        {produtos.map(({ id, nome, fotos, alt, descricao }) => (
+          <div class="sv-catalogo-ficha" id={'catalogo-' + id}>
+            <img src={fotos.Natural} alt={alt} loading="lazy" decoding="async" />
+            <div class="sv-ficha">
+              <h4>{nome}</h4><p>{descricao}</p>
+              <details class="sv-pedido">
+                <summary>Simular pedido de orçamento</summary>
+                <div><strong>Pedido simulado · {nome}</strong><p>1 unidade. Consultar valor e prazo para esta peça.</p></div>
+              </details>
+            </div>
+          </div>
+        ))}
+      </article>
+
+      <article id="exemplo-sistema" class="sv-painel sv-oficina" aria-labelledby="titulo-fila">
+        <header class="sv-cab"><h3 id="titulo-fila">Fila da oficina</h3><span>Dados fictícios</span></header>
+        <p class="sv-oficina-intro">Acompanhe os pedidos recebidos e passe o próximo para a equipe.</p>
+        <div class="sv-contagem"><strong data-aguardando>{pedidos.filter(p => !p.iniciado).length}</strong><span>na fila</span><i aria-hidden="true"></i><strong data-andamento>{pedidos.filter(p => p.iniciado).length}</strong><span>em andamento</span></div>
+        <table class="sv-tabela">
+          <caption class="sv-sr">Pedidos de exemplo e situação atual</caption>
+          <thead><tr><th scope="col">Pedido</th><th scope="col">Situação</th></tr></thead>
+          <tbody>{pedidos.map(({ nome, iniciado }) => <tr data-iniciado={String(iniciado)}><th scope="row">{nome}</th><td>{iniciado ? 'Em andamento' : 'Na fila'}</td></tr>)}</tbody>
+        </table>
+        <button class="sv-avancar" type="button" data-avancar hidden>Iniciar próximo pedido</button>
+        <p class="sv-retorno" role="status" data-resultado></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/servicos';
+</script>

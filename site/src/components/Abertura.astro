@@ -1,4 +1,5 @@
 ---
+import Catalogo from './Catalogo.astro';
 import banco from '../../estudos/ativos/banco-dobra.webp?url';
 ---
 <section class="abertura" aria-labelledby="oferta">
@@ -16,7 +17,8 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
   </div>
 </section>
 
-<section class="projeto" id="demonstracao" tabindex="-1" aria-labelledby="titulo-projeto">
+<section id="demonstracao" tabindex="-1" aria-labelledby="titulo-projeto">
+  <div class="projeto">
   <div class="encaixe">
     <div class="trajeto">
       <div class="palco"><div class="planos">
@@ -103,9 +105,11 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
     </div>
   </div>
   <div class="introducao-projeto"><div><p class="tipo">Demonstração · Estúdio fictício</p><h2 id="titulo-projeto">Vão <span>/</span> Objetos de madeira</h2></div>
-    <p>Um catálogo para ver a peça inteira e chegar perto do desenho da madeira.</p></div>
+    <p>Veja o Banco Dobra em detalhe ou explore as peças e os acabamentos da coleção.</p></div>
   <div class="ferramentas"><div class="vistas" role="group" aria-label="Enquadramento da peça" hidden>
     <button type="button" aria-pressed="true" data-vista="inteira">Peça inteira</button><button type="button" aria-pressed="false" data-vista="detalhe">Ver detalhe</button>
-  </div><a class="voltar" href="#servicos">Conhecer os serviços ↓</a></div>
+  </div><a class="voltar" href="#colecao">Explorar a coleção ↓</a></div>
+  </div>
+  <Catalogo />
 </section>
 <i class="ponta" aria-hidden="true" hidden></i>

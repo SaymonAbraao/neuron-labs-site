@@ -32,37 +32,6 @@
   line-height: 1.08;
 }
 
-.editorial-servicos .ed-grade {
-  padding-top: clamp(3.75rem, 7vw, 7rem);
-  border-top: 1px solid #a6acb6;
-}
-
-.ed-servico-principal {
-  font-size: clamp(3.1rem, 6.9vw, 6.3rem);
-  font-weight: 680;
-  letter-spacing: -.06em;
-  line-height: .98;
-}
-
-.ed-entrega {
-  max-width: 40ch;
-  margin-top: 1.4rem;
-  font-size: clamp(1.25rem, 2.2vw, 2rem);
-  line-height: 1.38;
-  letter-spacing: -.034em;
-}
-
-.ed-sob-consulta {
-  display: grid;
-  grid-template-columns: 1fr 2.15fr;
-  gap: 1.5rem;
-  align-items: baseline;
-  margin-top: clamp(2rem, 4vw, 4rem);
-  padding-block: 1.4rem;
-  border-block: 1px solid #a6acb6;
-}
-
-.ed-sob-consulta h3,
 .ed-etapas h3 {
   font-size: clamp(1.25rem, 2vw, 1.85rem);
   font-weight: 640;
@@ -70,7 +39,6 @@
   line-height: 1.16;
 }
 
-.ed-sob-consulta p,
 .ed-etapas p {
   max-width: 54ch;
   color: #38445a;
@@ -214,10 +182,5 @@
   .ed-titulo {
     max-width: none;
     font-size: 1.55rem;
-  }
-
-  .ed-sob-consulta {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .55rem;
   }
 }

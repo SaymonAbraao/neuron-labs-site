@@ -1,0 +1,52 @@
+---
+import { colecao } from '../data/colecao';
+import '../styles/catalogo.css';
+
+const primeira = colecao[0];
+---
+<div class="catalogo" id="colecao" tabindex="-1" aria-labelledby="titulo-colecao" role="region">
+  <div class="catalogo-largura">
+    <div class="catalogo-barra">
+      <h3 id="titulo-colecao">Catálogo Vão <span>/ Demonstração fictícia</span></h3>
+      <button class="alternar-previa" type="button" aria-haspopup="dialog" hidden>Prévia no celular <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="catalogo-alojamento">
+      <article class="catalogo-pagina" aria-label="Coleção de madeira do Vão">
+        <header class="catalogo-cab">
+          <span class="catalogo-assinatura">Vão</span>
+          <div class="catalogo-indice" role="group" aria-label="Escolher peça" hidden>
+            {colecao.map((peca, i) => <button type="button" data-escolher-peca={i} aria-pressed={i === 0}>{peca.nome}</button>)}
+          </div>
+        </header>
+        <div class="catalogo-miolo">
+          <figure class="catalogo-imagem">
+            <div class="catalogo-corte"><img class="foto-catalogo" src={primeira.fotos.Natural} width="1280" height="854" alt={primeira.alt + ', acabamento natural.'} loading="lazy" decoding="async" /></div>
+            <figcaption>
+              <span class="catalogo-legenda">Vista da peça</span>
+              <button type="button" class="catalogo-zoom" hidden>Ampliar detalhe <span aria-hidden="true">＋</span></button>
+            </figcaption>
+          </figure>
+          <div class="catalogo-ficha">
+            <p class="catalogo-categoria">{primeira.categoria}</p>
+            <h4 class="catalogo-nome">{primeira.nome}</h4>
+            <p class="catalogo-descricao">{primeira.descricao}</p>
+            <fieldset class="amostras" hidden>
+              <legend>Acabamento</legend>
+              {(['Natural', 'Ebanizado'] as const).map((nome, i) =>
+                <label><input type="radio" name="acabamento-vao" value={nome} checked={i === 0} /><span>{nome}</span></label>
+              )}
+            </fieldset>
+            <p class="catalogo-status" role="status"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="catalogo-saida"><a class="voltar" href="#servicos">Conhecer os serviços ↓</a></div>
+  </div>
+  <dialog class="catalogo-dialogo" aria-labelledby="nome-previa">
+    <div class="catalogo-dialogo-barra"><strong id="nome-previa">Prévia no celular <small>· Estúdio fictício</small></strong><button type="button" class="fechar-previa">Fechar <span aria-hidden="true">×</span></button></div>
+  </dialog>
+</div>
+<script>
+  import '../scripts/catalogo';
+</script>

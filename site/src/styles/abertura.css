@@ -241,7 +241,14 @@ h1 span {
   justify-content:center;
   min-height:100svh;
   padding:clamp(2rem,5.5vw,6rem) var(--gutter) clamp(2rem,5vw,5rem);
+}
+
+#demonstracao {
   outline-offset:-4px;
+}
+
+#oferta {
+  scroll-margin-top:.9rem;
 }
 
 .introducao-projeto,.encaixe,.ferramentas {
