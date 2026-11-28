@@ -1,10 +1,5 @@
 ---
-import linha from '../assets/solucoes/linha.webp';
-import linhaCelular from '../assets/solucoes/linha-celular.webp';
-import campo from '../assets/solucoes/campo.webp';
-import campoCelular from '../assets/solucoes/campo-celular.webp';
-import vao from '../assets/solucoes/vao.webp';
-import vaoCelular from '../assets/solucoes/vao-celular.webp';
+import PreviaDemo from './PreviaDemo.astro';
 ---
 <section class="solucoes" id="servicos" aria-labelledby="titulo-solucoes" tabindex="-1">
   <div class="sol-inner">
@@ -13,52 +8,42 @@ import vaoCelular from '../assets/solucoes/vao-celular.webp';
       <h2 id="titulo-solucoes">O que seu site precisa fazer?</h2>
     </header>
 
-    <article class="sol-linha">
+    <article class="sol-apresentacao">
       <div class="sol-texto">
-        <p class="sol-tipo">Site institucional</p>
-        <h3>Apresente sua empresa</h3>
-        <p>Para um estúdio de arquitetura, o site pode separar projetos residenciais e comerciais. No Linha, o rascunho de orçamento inclui o serviço escolhido.</p>
-        <a class="sol-link" href="/demos/linha/">Abrir site Linha <span aria-hidden="true">↗</span></a>
+        <p class="sol-tipo">Landing page de apresentação</p>
+        <h3>Apresente seu trabalho</h3>
+        <p>Para um consultório, o primeiro passo é explicar quem atende e como funciona a conversa inicial. No site Clara, a pessoa conhece a abordagem e escolhe como gostaria de começar.</p>
+        <a class="sol-link" href="/demos/clara/#conversa">Explorar a primeira conversa <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="sol-tela">
-        <figcaption>Prévia do Linha · Conceito fictício</figcaption>
-        <picture>
-          <source media="(max-width: 620px)" srcset={linhaCelular.src} width={linhaCelular.width} height={linhaCelular.height} />
-          <img src={linha.src} width={linha.width} height={linha.height} alt="Página de arquitetura com foto de um pátio, serviço comercial selecionado e opção de preparar orçamento." decoding="async" />
-        </picture>
+        <figcaption>Prévia de Clara · Conceito fictício</figcaption>
+        <PreviaDemo id="clara" descricao="Clara Psicologia, com um retrato no consultório e um convite para a primeira conversa." />
       </figure>
     </article>
 
-    <article class="sol-campo">
+    <article class="sol-agenda">
       <div class="sol-texto">
-        <p class="sol-tipo">Landing page</p>
-        <h3>Capte interesse em uma oferta</h3>
-        <p>Para divulgar um curso, reúna proposta, programa e dúvidas em uma página.</p>
-        <p>No Campo, quem chega pela campanha pode conhecer as aulas e registrar interesse no próprio aparelho.</p>
-        <a class="sol-link" href="/demos/campo/">Explorar curso Campo <span aria-hidden="true">↗</span></a>
+        <p class="sol-tipo">Site institucional com agenda</p>
+        <h3>Da escolha ao horário</h3>
+        <p>Uma barbearia precisa mostrar o serviço e facilitar a marcação. No Turno, o visitante escolhe o que fazer, consulta dias e horários e confere o resumo do agendamento simulado.</p>
+        <a class="sol-link" href="/demos/turno/#agendar">Experimentar a agenda <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="sol-tela">
-        <figcaption>Prévia do Campo · Conceito fictício</figcaption>
-        <picture>
-          <source media="(max-width: 620px)" srcset={campoCelular.src} width={campoCelular.width} height={campoCelular.height} />
-          <img src={campo.src} width={campo.width} height={campo.height} alt="Página de fotografia com o programa aberto em A luz da cidade e a ação Registrar interesse." loading="lazy" decoding="async" />
-        </picture>
+        <figcaption>Agenda do Turno · Conceito fictício</figcaption>
+        <PreviaDemo id="turno" descricao="Seleção de serviço e horário na barbearia fictícia Turno." contexto />
       </figure>
     </article>
 
-    <article class="sol-vao">
+    <article class="sol-catalogo">
       <div class="sol-texto">
-        <p class="sol-tipo">Catálogo digital</p>
-        <h3>Facilite a escolha de produtos</h3>
-        <p>Para apresentar uma linha de produtos, organize fotos e especificações em fichas. No Vão, o rascunho de orçamento inclui a peça e o acabamento escolhidos.</p>
-        <a class="sol-link" href="/demos/vao/">Abrir catálogo Vão <span aria-hidden="true">↗</span></a>
+        <p class="sol-tipo">Catálogo e loja</p>
+        <h3>Mostre cada variação</h3>
+        <p>Para uma marca de roupas, a ficha precisa mostrar como a peça muda de cor e quais tamanhos existem. No Avesso, a seleção acompanha a camiseta até a sacola demonstrativa.</p>
+        <a class="sol-link" href="/demos/avesso/#ficha">Explorar as camisetas <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="sol-tela">
-        <figcaption>Prévia do Vão · Conceito fictício</figcaption>
-        <picture>
-          <source media="(max-width: 620px)" srcset={vaoCelular.src} width={vaoCelular.width} height={vaoCelular.height} />
-          <img src={vao.src} width={vao.width} height={vao.height} alt="Ficha do catálogo com a peça Mesa Arco, o acabamento Natural selecionado e a consulta de valor e disponibilidade aberta." loading="lazy" decoding="async" />
-        </picture>
+        <figcaption>Loja Avesso · Conceito fictício</figcaption>
+        <PreviaDemo id="avesso" descricao="Escolha de produto, cor e tamanho na loja fictícia Avesso." contexto />
       </figure>
     </article>
 
@@ -103,12 +88,12 @@ import vaoCelular from '../assets/solucoes/vao-celular.webp';
     letter-spacing: -.06em;
     text-wrap: balance;
   }
-  .sol-linha, .sol-campo, .sol-vao {
+  .sol-apresentacao, .sol-agenda, .sol-catalogo {
     display: grid;
     align-items: center;
     gap: clamp(1.75rem, 4.5vw, 4.5rem);
   }
-  .sol-linha {
+  .sol-apresentacao {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr);
     border-top: 1px solid #adb4c0;
     padding-block: 1.15rem clamp(2.1rem, 5vw, 4.5rem);
@@ -145,34 +130,34 @@ import vaoCelular from '../assets/solucoes/vao-celular.webp';
     line-height: 1.4;
     font-weight: 550;
   }
-  .sol-tela img {
+  .sol-tela :global(img) {
     display: block;
     width: 100%;
     height: auto;
   }
-  .sol-linha .sol-tela img { outline: 1px solid #b6b7a6; outline-offset: -1px; }
-  .sol-campo {
+  .sol-apresentacao .sol-tela :global(img) { outline: 1px solid #b6b7a6; outline-offset: -1px; }
+  .sol-agenda {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, .94fr);
     background: var(--navy);
     color: var(--warm);
     padding: clamp(1.25rem, 3.45vw, 3.5rem);
   }
-  .sol-campo .sol-tela {
+  .sol-agenda .sol-tela {
     grid-row: 1;
     grid-column: 1;
   }
-  .sol-campo .sol-texto { grid-column: 2; }
-  .sol-campo .sol-tipo, .sol-campo .sol-link:hover { color: var(--cyan); }
-  .sol-vao {
+  .sol-agenda .sol-texto { grid-column: 2; }
+  .sol-agenda .sol-tipo, .sol-agenda .sol-link:hover { color: var(--cyan); }
+  .sol-catalogo {
     grid-template-columns: minmax(0, 1fr) minmax(0, .63fr);
     gap: clamp(1.5rem, 6vw, 6rem);
     max-width: 66rem;
     margin-inline: auto;
     padding-block: clamp(2rem, 5vw, 4.5rem);
   }
-  .sol-vao .sol-texto h3 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
-  .sol-vao .sol-tela { max-width: 27rem; }
-  .sol-vao .sol-tela img { outline: 1px solid #c0ad95; outline-offset: -1px; }
+  .sol-catalogo .sol-texto h3 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
+  .sol-catalogo .sol-tela { max-width: 27rem; }
+  .sol-catalogo .sol-tela :global(img) { outline: 1px solid #c0ad95; outline-offset: -1px; }
   .consulta {
     display: flex;
     justify-content: space-between;
@@ -194,12 +179,12 @@ import vaoCelular from '../assets/solucoes/vao-celular.webp';
     .sol-intro { display: block; }
     .sol-intro p { margin-bottom: .25rem; }
     .sol-intro h2, .sol-texto h3 { text-wrap: wrap; }
-    .sol-linha, .sol-campo, .sol-vao {
+    .sol-apresentacao, .sol-agenda, .sol-catalogo {
       grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
     }
-    .sol-campo .sol-texto, .sol-campo .sol-tela { grid-area: auto; }
-    .sol-campo { padding: 1rem; }
+    .sol-agenda .sol-texto, .sol-agenda .sol-tela { grid-area: auto; }
+    .sol-agenda { padding: 1rem; }
     .sol-texto h3 { margin-bottom: .62rem; }
     .sol-tela { max-width: 34rem; }
     .consulta {

@@ -12,9 +12,6 @@
 .area-montagem .origem { width:80%; top:25%; right:2%; }
 .area-montagem .encaixe { width:94%; bottom:0; right:0; }
 .em-intro .palco { --ampliacao-intro:1.04; }
-.rodape { display:flex;justify-content:space-between;align-items:center; padding:1rem var(--gutter); color:var(--warm); background:var(--navy); border-top:1px solid #71788a; font-size:.92rem; }
-.rodape a { display:inline-flex;align-items:center;min-height:44px; }
-.rodape a:hover { text-decoration:underline; }
 @media(max-width:760px) {
   .hero-layout { grid-template-columns:1fr; gap:1.75rem; padding:2rem 0 1.3rem; }
   .convite h1 { font-size:clamp(3.1rem,12vw,5.4rem); max-width:14ch; }

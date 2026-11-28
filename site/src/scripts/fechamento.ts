@@ -10,6 +10,25 @@ const editar = briefing.querySelector<HTMLButtonElement>('.editar-briefing')!;
 const respostasPorTipo = new Map<string, string>();
 let tipoAtual = tipo.value;
 
+const statusCopia = briefing.querySelector<HTMLElement>('.brief-status')!;
+const resumo = revisao.querySelector('dl')!;
+revisao.querySelector('.copiar-briefing')!.addEventListener('click', async () => {
+  const texto = Array.from(resumo.querySelectorAll('dt')).map(titulo =>
+    titulo.textContent + '\n' + titulo.nextElementSibling?.textContent
+  ).join('\n\n');
+  try {
+    await navigator.clipboard.writeText(texto);
+    statusCopia.textContent = 'Briefing copiado. Você pode colá-lo na conversa.';
+  } catch {
+    const selecao = window.getSelection();
+    const intervalo = document.createRange();
+    intervalo.selectNodeContents(resumo);
+    selecao?.removeAllRanges();
+    selecao?.addRange(intervalo);
+    statusCopia.textContent = 'Use a opção Copiar do aparelho para copiar o texto selecionado.';
+  }
+});
+
 function atualizarTipo() {
   respostasPorTipo.set(tipoAtual, objetivo.value);
   tipoAtual = tipo.value;
@@ -41,6 +60,7 @@ revisar.addEventListener('click', () => {
   briefing.querySelector('[data-resumo="negocio"]')!.textContent = negocio.value.trim();
   briefing.querySelector('[data-resumo="pergunta"]')!.textContent = pergunta.textContent;
   briefing.querySelector('[data-resumo="objetivo"]')!.textContent = objetivo.value.trim();
+  statusCopia.textContent = '';
   campos.hidden = true;
   revisao.hidden = false;
   revisao.querySelector('h3')!.focus();

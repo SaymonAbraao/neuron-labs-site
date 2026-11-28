@@ -1,55 +1,43 @@
 ---
-import DemoLinha from './DemoLinha.astro';
-import DemoCampo from './DemoCampo.astro';
-import mesa from '../assets/mesa-arco.webp?url';
+import PreviaDemo from './PreviaDemo.astro';
+import { demonstracoes } from '../data/demonstracoes';
 import '../styles/vitrine.css';
-
-const projetos = [
-  { id: 'linha', marca: 'Linha', formato: 'Arquitetura' },
-  { id: 'campo', marca: 'Campo', formato: 'Educação' },
-  { id: 'vao', marca: 'Vão', formato: 'Mobiliário' },
-];
 ---
 <section class="vit" id="demonstracao" tabindex="-1" aria-labelledby="vitrine">
   <div class="vit-interna">
     <div class="vit-cab">
       <h2 id="vitrine" tabindex="-1">Vitrine de sites<span aria-hidden="true">.</span></h2>
-      <p>Demonstrações fictícias. Escolha um projeto e experimente o site.</p>
+      <p>Escolha um conceito fictício. Abra a prévia para navegar pelo site completo.</p>
     </div>
     <nav class="vit-indice" aria-label="Projetos da vitrine">
-      {projetos.map(({ id, marca, formato }) => (
-        <a id={'vitrine-' + id} href={'#vitrine-' + id} aria-controls={'amostra-' + id}><strong id={id === 'vao' ? 'colecao' : undefined}>{marca}</strong><span>{formato}</span></a>
-      ))}
+      {demonstracoes.map(p => <a id={'vitrine-' + p.id} href={'#vitrine-' + p.id} aria-controls={'amostra-' + p.id}><strong>{p.nome}</strong><span>{p.segmento}</span></a>)}
     </nav>
-    <div class="vit-painel vit-linha" id="amostra-linha">
-      <div class="vit-contexto"><span>Site de serviços</span><a href="/demos/linha/">Abrir site Linha <span aria-hidden="true">↗</span></a></div>
-      <DemoLinha />
-    </div>
-    <div class="vit-painel vit-campo" id="amostra-campo">
-      <div class="vit-contexto"><span>Página de curso</span><a href="/demos/campo/">Abrir site Campo <span aria-hidden="true">↗</span></a></div>
-      <DemoCampo />
-    </div>
-    <div class="vit-painel vit-vao" id="amostra-vao">
-      <div class="vit-contexto"><span>Catálogo de produtos</span><a href="/demos/vao/">Abrir catálogo Vão <span aria-hidden="true">↗</span></a></div>
-      <div class="vit-vao-corpo">
-        <img src={mesa} width="1380" height="920" alt="Mesa lateral em madeira com abertura em arco na base." loading="lazy" decoding="async" />
-        <div><h3>Vão</h3><p>Objetos de madeira. Explore as peças e compare os acabamentos no catálogo do estúdio.</p></div>
-      </div>
-    </div>
+    {demonstracoes.map(p => (
+      <article class="vit-painel" id={'amostra-' + p.id} aria-label={p.nome + ' · ' + p.segmento}>
+        <a class="vit-visitar" href={'/demos/' + p.id + '/'} aria-label={p.link + ' · ' + p.acao}>
+          <PreviaDemo id={p.id} descricao={'Primeira tela do site ' + p.nome + ', conceito de ' + p.segmento.toLowerCase() + '.'} />
+          <div class="vit-rodape"><span>{p.acao}</span><strong>{p.link} ↗</strong></div>
+        </a>
+      </article>
+    ))}
+    <nav class="vit-arquivo" aria-label="Outros estudos de interface">
+      <span>Outros estudos</span>
+      <a id="vitrine-linha" href="/demos/linha/">Linha · Arquitetura ↗</a>
+      <a id="vitrine-campo" href="/demos/campo/">Campo · Educação ↗</a>
+      <a id="vitrine-vao" href="/demos/vao/"><span id="colecao">Vão · Catálogo ↗</span></a>
+    </nav>
   </div>
 </section>
 <script>
-  const indice = document.querySelector<HTMLElement>('.vit-indice');
-  const links = [...(indice?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
-  function atualizarProjeto() {
-    const hash = location.hash === '#colecao' ? '#vitrine-vao' : location.hash;
-    const atual = links.find(link => link.hash === hash) ?? links[0];
-    for (const link of links) {
-      if (link === atual) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+  const projetos = [...document.querySelectorAll<HTMLAnchorElement>('.vit-indice a')];
+  function indicarProjeto() {
+    const ativo = projetos.find(projeto => projeto.hash === location.hash) ?? projetos[0];
+    for (const projeto of projetos) {
+      if (projeto === ativo) projeto.setAttribute('aria-current', 'true');
+      else projeto.removeAttribute('aria-current');
     }
   }
-  atualizarProjeto();
-  window.addEventListener('hashchange', atualizarProjeto);
-  window.addEventListener('pageshow', atualizarProjeto);
+  indicarProjeto();
+  window.addEventListener('hashchange', indicarProjeto);
+  window.addEventListener('pageshow', indicarProjeto);
 </script>

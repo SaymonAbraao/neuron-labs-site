@@ -82,3 +82,9 @@
   .fecho-texto { max-width:60ch; }
   .fecho-contato .fecho-titulo { max-width:15ch; }
 }
+
+.fundador { border-top:1px solid #9bbadc; padding-top:.85rem; font-size:.96rem; }
+.contato-whatsapp { margin-top:1.35rem; }
+.brief-acoes { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem; }
+.editar-briefing { background:transparent; color:inherit; border:0; min-height:44px; text-decoration:underline; cursor:pointer; }
+.brief-status:not(:empty) { margin-top:.65rem; }

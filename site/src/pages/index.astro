@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Rodape from '../components/Rodape.astro';
 import Cabecalho from '../components/Cabecalho.astro';
 import Abertura from '../components/Abertura.astro';
 import Solucoes from '../components/Solucoes.astro';
@@ -17,7 +18,7 @@ import '../styles/home-comercial.css';
     <Processo />
     <Fechamento />
   </main>
-  <footer class="rodape"><span>Neuron Labs</span><a href="#inicio">Voltar ao início ↑</a></footer>
+  <Rodape />
 </Base>
 <script>
   import '../scripts/montagem';

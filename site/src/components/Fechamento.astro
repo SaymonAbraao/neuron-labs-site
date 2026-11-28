@@ -1,5 +1,6 @@
 ---
 import '../styles/fechamento.css';
+import { contato } from '../data/contato';
 
 const duvidas = [
   {
@@ -32,12 +33,13 @@ const tipos = [
 <section class="fecho-estudio" id="sobre" tabindex="-1" aria-labelledby="titulo-estudio">
   <div class="fecho-miolo estudo-miolo">
     <div>
-      <h2 class="fecho-nome" id="titulo-estudio">O estúdio</h2>
-      <p class="fecho-chamada">O que seus clientes perguntam antes de escolher?</p>
+      <h2 class="fecho-nome" id="titulo-estudio">Sobre nós</h2>
+      <p class="fecho-chamada">Gosto de ver uma ideia ganhar forma na tela.</p>
     </div>
     <div class="fecho-texto">
-      <p>Na Neuron Labs, usamos as conversas do seu atendimento para decidir o que entra no site e em que ordem.</p>
-      <p>“Vocês consertam esse modelo na minha região?” Para uma assistência técnica, essa pergunta vira uma lista de equipamentos atendidos e uma consulta à área de cobertura. O pedido de visita vem logo depois.</p>
+      <p>A Neuron Labs nasceu do meu gosto por tirar sites do papel. Sempre gostei de desenvolver, cuidar do design e trabalhar uma ideia até ela virar uma página que alguém possa usar.</p>
+      <p>Hoje faço isso para empresas. Começo pelas perguntas que seus clientes trazem, organizo o conteúdo e desenho um caminho para quem visita entender o que você oferece e dar o próximo passo.</p>
+      <p class="fundador"><strong>Saymon</strong> · Fundador da Neuron Labs</p>
     </div>
   </div>
 </section>
@@ -60,7 +62,8 @@ const tipos = [
   <div class="fecho-miolo contato-miolo">
     <div>
       <h2 class="fecho-titulo" id="titulo-contato">Vamos falar do seu projeto?</h2>
-      <p class="fecho-aviso" id="aviso-briefing">Nesta prévia, você pode preparar o briefing e revisar suas respostas aqui. O canal de atendimento ainda aguarda confirmação. As respostas ficam apenas nesta página.</p>
+      <p class="fecho-aviso" id="aviso-briefing">Você pode começar pelo WhatsApp ou organizar suas ideias no briefing. Revise e copie suas respostas se quiser levá-las para a conversa.</p>
+      <a class="acao contato-whatsapp" href={contato.whatsapp}>Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
     <div id="briefing" tabindex="-1" class="fecho-briefing" role="group" aria-label="Briefing do projeto" aria-describedby="aviso-briefing">
       <div id="briefing-sistema" tabindex="-1">
@@ -83,7 +86,11 @@ const tipos = [
             <dt>O que sua empresa faz e para quem?</dt><dd data-resumo="negocio"></dd>
             <dt data-resumo="pergunta"></dt><dd data-resumo="objetivo"></dd>
           </dl>
-          <button type="button" class="acao editar-briefing">Editar respostas</button>
+          <div class="brief-acoes">
+            <button type="button" class="acao copiar-briefing">Copiar briefing</button>
+            <button type="button" class="editar-briefing">Editar respostas</button>
+          </div>
+          <p class="brief-status" role="status"></p>
         </div>
       </div>
     </div>

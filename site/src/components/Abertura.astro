@@ -1,5 +1,6 @@
 ---
 import '../styles/storyboard.css';
+import { contato } from '../data/contato';
 import banco from '../../estudos/ativos/banco-dobra.webp?url';
 ---
 <section class="abertura abertura-storyboard" aria-labelledby="oferta">
@@ -14,7 +15,7 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
       <p>Do primeiro esboço ao site no ar, a Neuron Labs desenha e desenvolve páginas para apresentar sua empresa, divulgar uma oferta ou organizar seus produtos.</p>
       <div class="acoes-hero">
         <a class="acao" href="#vitrine">Explorar exemplos <span aria-hidden="true">↓</span></a>
-        <a class="explorar" href="#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+        <a class="explorar" href={contato.whatsapp}>Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="esboco">
