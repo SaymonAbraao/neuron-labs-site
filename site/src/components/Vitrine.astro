@@ -7,16 +7,22 @@ import '../styles/vitrine.css';
   <div class="vit-interna">
     <div class="vit-cab">
       <h2 id="vitrine" tabindex="-1">Vitrine de sites<span aria-hidden="true">.</span></h2>
-      <p>Escolha um conceito fictício. Abra a prévia para navegar pelo site completo.</p>
+      <p>Escolha um projeto fictício e experimente o que dá para fazer no site.</p>
     </div>
     <nav class="vit-indice" aria-label="Projetos da vitrine">
       {demonstracoes.map(p => <a id={'vitrine-' + p.id} href={'#vitrine-' + p.id} aria-controls={'amostra-' + p.id}><strong>{p.nome}</strong><span>{p.segmento}</span></a>)}
     </nav>
     {demonstracoes.map(p => (
       <article class="vit-painel" id={'amostra-' + p.id} aria-label={p.nome + ' · ' + p.segmento}>
-        <a class="vit-visitar" href={'/demos/' + p.id + '/'} aria-label={p.link + ' · ' + p.acao}>
+        <div class="vit-projeto">
+          <div>
+            <p class="vit-conceito">{p.nome} · Conceito fictício</p>
+            <p>{p.acao}</p>
+          </div>
+          <a class="vit-acao" href={'/demos/' + p.id + '/' + p.destino}>{p.link} <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="vit-visitar" href={'/demos/' + p.id + '/'} aria-label={'Abrir o site completo de ' + p.nome}>
           <PreviaDemo id={p.id} descricao={'Primeira tela do site ' + p.nome + ', conceito de ' + p.segmento.toLowerCase() + '.'} />
-          <div class="vit-rodape"><span>{p.acao}</span><strong>{p.link} ↗</strong></div>
         </a>
       </article>
     ))}

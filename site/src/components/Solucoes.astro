@@ -1,117 +1,123 @@
----
-import PreviaDemo from './PreviaDemo.astro';
----
 <section class="solucoes" id="servicos" aria-labelledby="titulo-solucoes" tabindex="-1">
   <div class="sol-inner">
-    <header class="sol-intro">
-      <p>Soluções</p>
-      <h2 id="titulo-solucoes">O que seu site precisa fazer?</h2>
-    </header>
+    <div class="sol-corpo">
+      <header class="sol-intro">
+        <p class="sol-rotulo">Soluções</p>
+        <h2 id="titulo-solucoes">O que seu site precisa fazer?</h2>
+        <p>Criamos sites sob medida para empresas que precisam explicar o que fazem, receber contatos ou dar mais visibilidade ao que vendem.</p>
+        <a class="sol-link" href="#demonstracao">Ver projetos na vitrine <span aria-hidden="true">↓</span></a>
+      </header>
 
-    <article class="sol-apresentacao">
-      <div class="sol-texto">
-        <p class="sol-tipo">Landing page de apresentação</p>
-        <h3>Apresente seu trabalho</h3>
-        <p>Para um consultório, o primeiro passo é explicar quem atende e como funciona a conversa inicial. No site Clara, a pessoa conhece a abordagem e escolhe como gostaria de começar.</p>
-        <a class="sol-link" href="/demos/clara/#conversa">Explorar a primeira conversa <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="sol-tela">
-        <figcaption>Prévia de Clara · Conceito fictício</figcaption>
-        <PreviaDemo id="clara" descricao="Clara Psicologia, com um retrato no consultório e um convite para a primeira conversa." />
-      </figure>
-    </article>
+      <div class="sol-ofertas">
+        <article class="sol-oferta">
+          <div>
+            <h3>Sites institucionais e landing pages</h3>
+            <p>Para empresas de serviços e equipes que precisam apresentar o negócio ou divulgar uma oferta específica.</p>
+          </div>
+          <dl class="sol-entregas">
+            <div>
+              <dt>Site institucional</dt>
+              <dd>Organize os serviços em páginas e facilite pedidos de orçamento.</dd>
+            </div>
+            <div>
+              <dt>Landing page</dt>
+              <dd>Reúna a oferta, as dúvidas frequentes e a captação de contatos numa página.</dd>
+            </div>
+          </dl>
+        </article>
 
-    <article class="sol-agenda">
-      <div class="sol-texto">
-        <p class="sol-tipo">Site institucional com agenda</p>
-        <h3>Da escolha ao horário</h3>
-        <p>Uma barbearia precisa mostrar o serviço e facilitar a marcação. No Turno, o visitante escolhe o que fazer, consulta dias e horários e confere o resumo do agendamento simulado.</p>
-        <a class="sol-link" href="/demos/turno/#agendar">Experimentar a agenda <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="sol-tela">
-        <figcaption>Agenda do Turno · Conceito fictício</figcaption>
-        <PreviaDemo id="turno" descricao="Seleção de serviço e horário na barbearia fictícia Turno." contexto />
-      </figure>
-    </article>
+        <article class="sol-oferta">
+          <div>
+            <h3>Vitrine digital</h3>
+            <p>Para marcas e fornecedores que querem apresentar produtos com mais detalhe antes de uma consulta ou orçamento.</p>
+          </div>
+          <dl class="sol-entregas">
+            <div>
+              <dt>Catálogo sob medida</dt>
+              <dd>Organize o mix por categoria, mostre fotos, fichas e variações e facilite o pedido de orçamento.</dd>
+            </div>
+          </dl>
+        </article>
 
-    <article class="sol-catalogo">
-      <div class="sol-texto">
-        <p class="sol-tipo">Catálogo e loja</p>
-        <h3>Mostre cada variação</h3>
-        <p>Para uma marca de roupas, a ficha precisa mostrar como a peça muda de cor e quais tamanhos existem. No Avesso, a seleção acompanha a camiseta até a sacola demonstrativa.</p>
-        <a class="sol-link" href="/demos/avesso/#ficha">Explorar as camisetas <span aria-hidden="true">↗</span></a>
+        <a class="sol-link sol-briefing" href="#briefing">Descrever meu projeto <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="sol-tela">
-        <figcaption>Loja Avesso · Conceito fictício</figcaption>
-        <PreviaDemo id="avesso" descricao="Escolha de produto, cor e tamanho na loja fictícia Avesso." contexto />
-      </figure>
-    </article>
+    </div>
 
     <aside class="consulta" aria-labelledby="titulo-sistemas">
       <div>
         <h3 id="titulo-sistemas">Sistemas web sob consulta</h3>
-        <p>Se a necessidade está dentro da empresa, avaliamos o fluxo com a equipe. Um exemplo é organizar solicitações por responsável e etapa.</p>
+        <p>Para equipes que precisam organizar rotinas internas, como acompanhar solicitações por responsável e etapa. Avaliamos o fluxo antes de definir o escopo.</p>
       </div>
       <a class="sol-link" href="#briefing-sistema">Descrever minha operação <span aria-hidden="true">↗</span></a>
     </aside>
-
-    <a class="sol-link sol-vitrine" href="#demonstracao">Experimentar projetos na vitrine <span aria-hidden="true">↓</span></a>
   </div>
 </section>
+
 <style>
   .solucoes {
     background: var(--warm);
-    padding: clamp(1.65rem, 4vw, 3.75rem) var(--gutter) clamp(2.25rem, 5vw, 5rem);
+    padding: clamp(2.5rem, 6vw, 6.25rem) var(--gutter);
     outline-offset: -4px;
   }
   .sol-inner {
-    max-width: 88rem;
+    max-width: 86rem;
     margin-inline: auto;
   }
-  .sol-intro {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    column-gap: clamp(1.25rem, 5vw, 5rem);
-    row-gap: .35rem;
-    margin-bottom: clamp(1rem, 2.6vw, 2.55rem);
+  .sol-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
   }
-  .sol-intro p, .sol-tipo {
+  .sol-rotulo {
     color: var(--blue);
     font-size: .95rem;
     font-weight: 650;
   }
   .sol-intro h2 {
-    font-size: clamp(2.1rem, 4.35vw, 4.6rem);
-    font-weight: 570;
-    line-height: 1.02;
-    letter-spacing: -.06em;
+    margin: .65rem 0 1.15rem;
+    font-size: clamp(2.85rem, 5vw, 5.2rem);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.065em;
     text-wrap: balance;
   }
-  .sol-apresentacao, .sol-agenda, .sol-catalogo {
+  .sol-intro > p:not(.sol-rotulo) {
+    max-width: 38ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    line-height: 1.45;
+  }
+  .sol-intro .sol-link { margin-top: .75rem; }
+  .sol-ofertas { border-top: 1px solid #adb4c0; }
+  .sol-oferta {
     display: grid;
-    align-items: center;
-    gap: clamp(1.75rem, 4.5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    border-bottom: 1px solid #adb4c0;
+    padding-block: clamp(1.3rem, 3vw, 2.65rem);
   }
-  .sol-apresentacao {
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr);
-    border-top: 1px solid #adb4c0;
-    padding-block: 1.15rem clamp(2.1rem, 5vw, 4.5rem);
+  .sol-oferta h3 {
+    margin: 0 0 .65rem;
+    font-size: clamp(1.65rem, 2.6vw, 2.8rem);
+    font-weight: 590;
+    line-height: 1.03;
+    letter-spacing: -.05em;
   }
-  .sol-texto h3 {
-    margin: .34rem 0 .8rem;
-    font-size: clamp(2.15rem, 4.1vw, 4.4rem);
-    font-weight: 580;
-    line-height: 1;
-    letter-spacing: -.06em;
-    text-wrap: balance;
-  }
-  .sol-texto p:not(.sol-tipo) {
-    max-width: 43ch;
-    font-size: clamp(1rem, 1.35vw, 1.22rem);
+  .sol-oferta p, .sol-entregas dd {
+    max-width: 42ch;
     line-height: 1.48;
   }
-  .sol-texto p + p { margin-top: .68rem; }
+  .sol-entregas {
+    display: grid;
+    align-content: start;
+    gap: .9rem;
+    margin: 0;
+  }
+  .sol-entregas dt {
+    color: var(--blue);
+    font-weight: 650;
+  }
+  .sol-entregas dd { margin: .12rem 0 0; }
   .sol-link {
     display: inline-flex;
     align-items: center;
@@ -121,72 +127,36 @@ import PreviaDemo from './PreviaDemo.astro';
     text-decoration: underline;
     text-underline-offset: .3em;
   }
-  .sol-texto .sol-link { margin-top: .55rem; }
   .sol-link:hover { color: var(--blue); }
-  .sol-tela { min-width: 0; }
-  .sol-tela figcaption {
-    padding-bottom: .55rem;
-    font-size: .85rem;
-    line-height: 1.4;
-    font-weight: 550;
-  }
-  .sol-tela :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .sol-apresentacao .sol-tela :global(img) { outline: 1px solid #b6b7a6; outline-offset: -1px; }
-  .sol-agenda {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, .94fr);
-    background: var(--navy);
-    color: var(--warm);
-    padding: clamp(1.25rem, 3.45vw, 3.5rem);
-  }
-  .sol-agenda .sol-tela {
-    grid-row: 1;
-    grid-column: 1;
-  }
-  .sol-agenda .sol-texto { grid-column: 2; }
-  .sol-agenda .sol-tipo, .sol-agenda .sol-link:hover { color: var(--cyan); }
-  .sol-catalogo {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .63fr);
-    gap: clamp(1.5rem, 6vw, 6rem);
-    max-width: 66rem;
-    margin-inline: auto;
-    padding-block: clamp(2rem, 5vw, 4.5rem);
-  }
-  .sol-catalogo .sol-texto h3 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
-  .sol-catalogo .sol-tela { max-width: 27rem; }
-  .sol-catalogo .sol-tela :global(img) { outline: 1px solid #c0ad95; outline-offset: -1px; }
+  .sol-briefing { margin-top: .6rem; }
   .consulta {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: .75rem 2rem;
-    padding: 1.15rem clamp(1rem, 2.5vw, 2.4rem);
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+    padding: 1.2rem clamp(1rem, 3vw, 2.6rem);
     background: #e5e9ef;
+    border-left: 3px solid var(--blue);
   }
   .consulta h3 {
-    margin: 0 0 .25rem;
-    font-size: 1.18rem;
-    letter-spacing: -.03em;
+    margin: 0 0 .28rem;
+    font-size: 1.2rem;
+    letter-spacing: -.025em;
   }
-  .consulta p { max-width: 64ch; font-size: .96rem; }
+  .consulta p { max-width: 63ch; font-size: .96rem; }
   .consulta .sol-link { flex: none; font-size: .93rem; }
-  .sol-vitrine { margin-top: 1rem; }
 
-  @media (max-width: 760px) {
-    .sol-intro { display: block; }
-    .sol-intro p { margin-bottom: .25rem; }
-    .sol-intro h2, .sol-texto h3 { text-wrap: wrap; }
-    .sol-apresentacao, .sol-agenda, .sol-catalogo {
+  @media (max-width: 900px) {
+    .sol-corpo { grid-template-columns: minmax(0, 1fr); }
+    .sol-intro h2 { max-width: 13ch; text-wrap: initial; }
+  }
+  @media (max-width: 560px) {
+    .sol-oferta {
       grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
+      gap: .9rem;
     }
-    .sol-agenda .sol-texto, .sol-agenda .sol-tela { grid-area: auto; }
-    .sol-agenda { padding: 1rem; }
-    .sol-texto h3 { margin-bottom: .62rem; }
-    .sol-tela { max-width: 34rem; }
+    .sol-entregas { border-left: 1px solid #adb4c0; padding-left: 1rem; }
     .consulta {
       flex-direction: column;
       align-items: flex-start;

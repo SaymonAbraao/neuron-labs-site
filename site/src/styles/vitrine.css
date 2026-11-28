@@ -1,5 +1,5 @@
 .vit {
-  background: #f8f2f2;
+  background: #edf1f6;
   color: #08112a;
   padding: clamp(3rem, 6vw, 6rem) var(--gutter, 5vw);
   scroll-margin-top: .5rem;
@@ -37,17 +37,39 @@
 .vit-indice strong { font: 620 clamp(1.2rem, 2.15vw, 2.05rem)/1.1 Inter, sans-serif; letter-spacing: -.05em; }
 .vit-indice span { font: 450 .86rem/1.2 Inter, sans-serif; }
 
-.vit:not(:has(#vitrine-turno:target,#vitrine-avesso:target)) #vitrine-clara,
-.vit:has(#vitrine-turno:target) #vitrine-turno,
+.vit:not(:has(#vitrine-clara:target,#vitrine-avesso:target)) #vitrine-turno,
+.vit:has(#vitrine-clara:target) #vitrine-clara,
 .vit:has(#vitrine-avesso:target) #vitrine-avesso { color:white; background:var(--blue); border-bottom-color:var(--blue); }
 .vit-painel { margin:1rem 0 0; border:1px solid #9eacbb; }
-#amostra-turno, #amostra-avesso,
-.vit:has(#vitrine-turno:target,#vitrine-avesso:target) #amostra-clara { display:none; }
-.vit:has(#vitrine-turno:target) #amostra-turno,
+#amostra-clara, #amostra-avesso,
+.vit:has(#vitrine-clara:target,#vitrine-avesso:target) #amostra-turno { display:none; }
+.vit:has(#vitrine-clara:target) #amostra-clara,
 .vit:has(#vitrine-avesso:target) #amostra-avesso { display:block; }
+.vit-projeto {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.75rem 1.5rem;
+  padding:.9rem clamp(.9rem, 2vw, 1.65rem);
+  background:#fff;
+}
+.vit-conceito { font-weight:650; }
+.vit-acao {
+  display:inline-flex;
+  align-items:center;
+  gap:.45em;
+  min-height:44px;
+  padding:.45rem .85rem;
+  color:#fff;
+  background:var(--blue);
+  font-weight:650;
+  text-decoration:none;
+}
+.vit-acao:hover { background:var(--navy); }
+.vit-acao span { flex:none; }
 .vit-visitar,.vit-visitar img { width:100%; height:auto; display:block; }
-.vit-rodape { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; padding:1rem; background:#fff; align-items:center; }
-.vit-rodape strong { text-decoration:underline; text-underline-offset:.22em; }
+.vit-visitar:focus-visible { position:relative; z-index:1; }
 .vit-arquivo { display:flex; flex-wrap:wrap; justify-content:start; gap:.35rem 1.6rem; padding-top:1.25rem; align-items:center; }
 .vit-arquivo > span { font-weight:640; }
 .vit-arquivo a { min-height:44px;display:inline-flex;align-items:center;color:#3c495c;text-decoration:underline;text-underline-offset:.2em; }

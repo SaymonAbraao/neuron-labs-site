@@ -1,5 +1,26 @@
 export const demonstracoes = [
-  { id: 'clara', nome: 'Clara', segmento: 'Psicologia', acao: 'Conhecer a abordagem e os formatos de atendimento', link: 'Visitar Clara' },
-  { id: 'turno', nome: 'Turno', segmento: 'Barbearia', acao: 'Escolher um serviço e experimentar a agenda', link: 'Visitar Turno' },
-  { id: 'avesso', nome: 'Avesso', segmento: 'Moda', acao: 'Combinar cor e tamanho e montar uma sacola', link: 'Visitar Avesso' },
+  {
+    id: 'turno',
+    nome: 'Turno',
+    segmento: 'Barbearia',
+    acao: 'Escolha um serviço, uma data e um horário.',
+    destino: '#agendar',
+    link: 'Testar agendamento simulado',
+  },
+  {
+    id: 'clara',
+    nome: 'Clara',
+    segmento: 'Psicologia',
+    acao: 'Conheça a abordagem e os formatos de atendimento.',
+    destino: '#conversa',
+    link: 'Explorar a primeira conversa',
+  },
+  {
+    id: 'avesso',
+    nome: 'Avesso',
+    segmento: 'Moda',
+    acao: 'Combine cor e tamanho e monte uma sacola demonstrativa.',
+    destino: '#ficha',
+    link: 'Explorar as camisetas',
+  },
 ] as const;
