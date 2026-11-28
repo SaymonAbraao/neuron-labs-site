@@ -1,0 +1,209 @@
+.processo {
+  background: var(--navy);
+  color: var(--warm);
+  padding: clamp(4.5rem, 7vw, 8rem) var(--gutter);
+  scroll-margin-top: 1rem;
+}
+
+.processo-dentro {
+  max-width: 77rem;
+  margin-inline: auto;
+}
+
+.processo-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.75rem);
+}
+
+.processo-intro h2 {
+  font-weight: 650;
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+}
+
+.processo-intro p {
+  max-width: 23ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  line-height: 1.34;
+}
+
+.processo-comparador {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.processo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.processo-barra, .processo-seletor {
+  display: flex;
+  align-items: center;
+}
+
+.processo-barra {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1.5rem;
+  margin-bottom: .95rem;
+}
+
+.processo-seletor { gap: .25rem; }
+.processo-seletor label { position: relative; cursor: pointer; }
+
+.processo-seletor label span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem clamp(.7rem, 1.6vw, 1.5rem);
+  border: 1px solid transparent;
+  font-weight: 540;
+}
+
+.processo-seletor input:checked + span { background: var(--warm); color: var(--navy); }
+.processo-seletor label:hover span { border-color: currentColor; }
+.processo-seletor input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.processo-credito { color: #d0d8e6; font-size: .88rem; }
+
+.processo-pagina {
+  --folha-curso: #eee79e;
+  --tinta-curso: #202118;
+  padding: clamp(1rem, 2.7vw, 2.5rem);
+  background: var(--folha-curso);
+  color: var(--tinta-curso);
+}
+
+.processo-marca {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .8rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid;
+}
+
+.processo-marca strong { font-size: clamp(1.35rem, 2.5vw, 2.15rem); line-height: 1; letter-spacing: -.04em; }
+.processo-marca span { font-size: clamp(.77rem, 1.4vw, 1.1rem); }
+
+.processo-curso {
+  display: grid;
+  grid-template-columns: minmax(0, .81fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: clamp(1.2rem, 2vw, 2rem);
+}
+
+.processo-chamada { align-self: center; }
+.processo-chamada h3 {
+  margin: 0;
+  font-size: clamp(3.1rem, 5.9vw, 5.5rem);
+  line-height: .94;
+  font-weight: 740;
+  letter-spacing: -.045em;
+}
+
+.processo-chamada > p {
+  max-width: 37ch;
+  margin: 1rem 0 1.45rem;
+  font-size: clamp(.95rem, 1.25vw, 1.15rem);
+  line-height: 1.45;
+}
+
+.processo-botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .6rem 1.1rem;
+  border: 1px solid var(--tinta-curso);
+  border-radius: 0;
+  background: var(--tinta-curso);
+  color: var(--folha-curso);
+  font: inherit;
+  font-weight: 570;
+  opacity: 1;
+}
+
+button.processo-modelo { cursor: default; }
+.processo-programa { display: none; }
+.processo-programa > summary { width: fit-content; cursor: pointer; list-style: none; }
+.processo-programa > summary::-webkit-details-marker { display: none; }
+.processo-programa > summary:hover { text-decoration: underline; }
+.processo-programa summary:focus-visible { outline: 3px solid var(--tinta-curso); outline-offset: 3px; }
+.processo-fechar, .processo-programa[open] .processo-abrir { display: none; }
+.processo-programa[open] .processo-fechar { display: inline; }
+
+.processo-aula { border-top: 1px solid currentColor; margin-top: 1rem; padding-top: 1rem; }
+.processo-aula h4, .processo-aula p { margin: 0; }
+.processo-aula ol { margin: .45rem 0; padding-left: 1.5rem; }
+.processo-aula summary { padding-block: .65rem; min-height: 44px; cursor: pointer; font-weight: 640; }
+.processo-aula details p { margin-top: .2rem; max-width: 53ch; }
+
+.processo-imagem { position: relative; aspect-ratio: 1.62; }
+.processo-imagem img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.processo-foto-esboco, .processo-legendas p { display: none; }
+.processo-foto-esboco svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.processo-foto-esboco span { position: relative; background: var(--folha-curso); padding: .2rem .5rem; }
+
+.processo-comparador:has(#proc-esboco:checked) .processo-pagina { --folha-curso: #edf0ed; --tinta-curso: #3a4443; }
+.processo-comparador:has(#proc-esboco:checked) .processo-marca strong,
+.processo-comparador:has(#proc-esboco:checked) .processo-chamada h3 {
+  font-family: ui-monospace, monospace;
+  font-weight: 400;
+}
+.processo-comparador:has(#proc-esboco:checked) .processo-chamada h3 { font-size: clamp(2.65rem, 5.2vw, 4.8rem); }
+.processo-comparador:has(#proc-esboco:checked) .processo-botao { background: transparent; color: var(--tinta-curso); border-style: dashed; }
+.processo-comparador:has(#proc-esboco:checked) .processo-imagem img { visibility: hidden; }
+.processo-comparador:has(#proc-esboco:checked) .processo-foto-esboco {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  font: .9rem/1.2 ui-monospace, monospace;
+}
+
+.processo-comparador:has(#proc-pronta:checked) .processo-modelo { display: none; }
+.processo-comparador:has(#proc-pronta:checked) .processo-programa,
+.processo-comparador:has(#proc-esboco:checked) #explica-esboco,
+.processo-comparador:has(#proc-design:checked) #explica-design,
+.processo-comparador:has(#proc-pronta:checked) #explica-pronta { display: block; }
+.processo-legendas { padding-top: .9rem; color: #d6dfea; }
+
+.processo-entregas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding-top: clamp(1.5rem, 2.7vw, 2.7rem);
+  border-top: 1px solid #8090a4;
+}
+
+.processo-entregas h3 {
+  margin: 0 0 .7rem;
+  font-size: clamp(1.5rem, 2.45vw, 2.3rem);
+  line-height: 1.1;
+  font-weight: 630;
+  letter-spacing: -.045em;
+}
+.processo-entregas p { max-width: 53ch; line-height: 1.55; color: #d6dfea; }
+
+@media (max-width: 700px) {
+  .processo-intro { display: grid; gap: .9rem; }
+  .processo-intro p { max-width: 32ch; }
+  .processo-curso, .processo-entregas { grid-template-columns: minmax(0, 1fr); }
+  .processo-curso { gap: 1.25rem; }
+  .processo-barra { align-items: flex-start; flex-direction: column; }
+  .processo-chamada h3 { font-size: clamp(3rem, 9vw, 3.8rem); }
+  .processo-chamada > p { margin: .75rem 0 1rem; }
+}

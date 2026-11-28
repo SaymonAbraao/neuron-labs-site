@@ -1,0 +1,49 @@
+---
+import PreviaDemo from './PreviaDemo.astro';
+import { demonstracoes } from '../data/demonstracoes';
+import '../styles/vitrine.css';
+---
+<section class="vit" id="demonstracao" tabindex="-1" aria-labelledby="vitrine">
+  <div class="vit-interna">
+    <div class="vit-cab">
+      <h2 id="vitrine" tabindex="-1">Vitrine de sites<span aria-hidden="true">.</span></h2>
+      <p>Escolha um projeto fictício e experimente o que dá para fazer no site.</p>
+    </div>
+    <nav class="vit-indice" aria-label="Projetos da vitrine">
+      {demonstracoes.map(p => <a id={'vitrine-' + p.id} href={'#vitrine-' + p.id} aria-controls={'amostra-' + p.id}><strong>{p.nome}</strong><span>{p.segmento}</span></a>)}
+    </nav>
+    {demonstracoes.map(p => (
+      <article class="vit-painel" id={'amostra-' + p.id} aria-label={p.nome + ' · ' + p.segmento}>
+        <div class="vit-projeto">
+          <div>
+            <p class="vit-conceito">{p.nome} · Conceito fictício</p>
+            <p>{p.acao}</p>
+          </div>
+          <a class="vit-acao" href={'/demos/' + p.id + '/' + p.destino}>{p.link} <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="vit-visitar" href={'/demos/' + p.id + '/'} aria-label={'Abrir o site completo de ' + p.nome}>
+          <PreviaDemo id={p.id} descricao={'Primeira tela do site ' + p.nome + ', conceito de ' + p.segmento.toLowerCase() + '.'} />
+        </a>
+      </article>
+    ))}
+    <nav class="vit-arquivo" aria-label="Outros estudos de interface">
+      <span>Outros estudos</span>
+      <a id="vitrine-linha" href="/demos/linha/">Linha · Arquitetura ↗</a>
+      <a id="vitrine-campo" href="/demos/campo/">Campo · Educação ↗</a>
+      <a id="vitrine-vao" href="/demos/vao/"><span id="colecao">Vão · Catálogo ↗</span></a>
+    </nav>
+  </div>
+</section>
+<script>
+  const projetos = [...document.querySelectorAll<HTMLAnchorElement>('.vit-indice a')];
+  function indicarProjeto() {
+    const ativo = projetos.find(projeto => projeto.hash === location.hash) ?? projetos[0];
+    for (const projeto of projetos) {
+      if (projeto === ativo) projeto.setAttribute('aria-current', 'true');
+      else projeto.removeAttribute('aria-current');
+    }
+  }
+  indicarProjeto();
+  window.addEventListener('hashchange', indicarProjeto);
+  window.addEventListener('pageshow', indicarProjeto);
+</script>

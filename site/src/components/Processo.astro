@@ -1,0 +1,65 @@
+---
+import praca from '../assets/campo-praca.webp?url';
+import '../styles/processo.css';
+---
+
+<section class="processo" id="processo" tabindex="-1" aria-labelledby="titulo-processo">
+  <div class="processo-dentro">
+    <header class="processo-intro">
+      <h2 id="titulo-processo">Do esboço ao site.</h2>
+      <p>Compare a mesma página de curso em três etapas.</p>
+    </header>
+    <fieldset class="processo-comparador">
+      <legend class="processo-sr">Escolha a etapa da página de curso</legend>
+      <div class="processo-barra">
+        <div class="processo-seletor">
+          <label><input class="processo-sr" id="proc-esboco" type="radio" name="etapa-campo" aria-describedby="explica-esboco" /><span>Esboço</span></label>
+          <label><input class="processo-sr" id="proc-design" type="radio" name="etapa-campo" aria-describedby="explica-design" checked /><span>Design</span></label>
+          <label><input class="processo-sr" id="proc-pronta" type="radio" name="etapa-campo" aria-describedby="explica-pronta" /><span>Página pronta</span></label>
+        </div>
+        <span class="processo-credito">Campo · Demonstração fictícia</span>
+      </div>
+      <div class="processo-pagina">
+        <div class="processo-marca"><strong>campo</strong><span>Curso de fotografia</span></div>
+        <div class="processo-curso">
+          <div class="processo-chamada">
+            <h3>Fotografia<br />de rua.</h3>
+            <p>Aprenda a ler a luz na cidade, escolher um enquadramento e editar sua primeira série fotográfica.</p>
+            <button class="processo-botao processo-modelo" disabled>Ver programa</button>
+            <details class="processo-programa">
+              <summary class="processo-botao"><span class="processo-abrir">Ver programa</span><span class="processo-fechar">Fechar programa</span></summary>
+              <div class="processo-aula">
+                <h4>Um percurso em três aulas</h4>
+                <ol><li>A luz da cidade</li><li>Saída fotográfica</li><li>Edição de uma série</li></ol>
+                <details>
+                  <summary>Ler trecho da primeira aula</summary>
+                  <p>Procure a linha onde a sombra de um prédio encontra a calçada. Mantenha a câmera no mesmo ponto e faça duas fotos, uma com a pessoa na luz e outra quando ela entrar na sombra. Compare em qual delas o contorno do corpo se destaca do fundo.</p>
+                </details>
+              </div>
+            </details>
+          </div>
+          <div class="processo-imagem">
+            <img src={praca} width="1380" height="920" loading="lazy" decoding="async" alt="Pessoa atravessando uma praça de concreto entre luz e sombra." />
+            <div class="processo-foto-esboco" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none"><path d="M0 0 100 100 M100 0 0 100" stroke="currentColor" vector-effect="non-scaling-stroke" /></svg>
+              <span>Fotografia da praça</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="processo-legendas">
+        <p id="explica-esboco">Você revisa a ordem das informações e onde a pessoa encontra o programa do curso.</p>
+        <p id="explica-design">Você aprova as cores, a tipografia e o recorte da fotografia. Na página pronta, o botão abre o programa.</p>
+        <p id="explica-pronta">Experimente o botão “Ver programa” e leia um trecho da primeira aula. É o caminho que testamos no celular e no computador.</p>
+      </div>
+    </fieldset>
+    <div class="processo-entregas" id="entregaveis">
+      <div><h3>O que você recebe</h3>
+        <p>Você recebe as páginas desenhadas e testadas no celular e no computador. Depois da sua revisão e autorização, publicamos o site e entregamos os arquivos ou acessos combinados.</p>
+      </div>
+      <div><h3>O que a proposta define</h3>
+        <p>Combinamos as páginas, quem prepara o conteúdo e as rodadas de revisão. Domínio, hospedagem e manutenção entram na proposta conforme as necessidades do projeto.</p>
+      </div>
+    </div>
+  </div>
+</section>

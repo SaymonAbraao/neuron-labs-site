@@ -1,0 +1,71 @@
+---
+import '../styles/demos-editoriais.css';
+import praca from '../assets/campo-praca.webp?url';
+
+interface Props { pagina?: boolean }
+const { pagina = false } = Astro.props;
+const Titulo = pagina ? 'h1' : 'h3';
+const Subtitulo = pagina ? 'h2' : 'h4';
+const programa = [
+  ['A luz da cidade', 'Reconheça sombras, reflexos e contrastes. Escolha o ponto de observação antes de apertar o disparador.'],
+  ['Saída fotográfica', 'Faça um percurso curto e registre a mesma rua a partir de três distâncias e pontos de vista.'],
+  ['Edição de uma série', 'Selecione as imagens e experimente sequências para construir uma narrativa curta.'],
+];
+---
+<article class="demo-campo" aria-label="Campo, escola de fotografia fictícia">
+  <header class="campo-marca"><span>campo</span><span>Curso de fotografia</span></header>
+  <div class="campo-cartaz">
+    <div class="campo-chamada">
+      <Titulo class="campo-titulo">Fotografia<br />de rua.</Titulo>
+      <p>Aprenda a ler a luz na cidade, escolher um enquadramento e editar sua primeira série fotográfica.</p>
+    </div>
+    <figure class="campo-foto">
+      <img src={praca} width="1380" height="920" loading={pagina ? 'eager' : 'lazy'} decoding="async" alt="Fotografia em preto e branco de uma pessoa atravessando a praça entre pilares e sombras alongadas." />
+    </figure>
+    <div class="campo-inscricao">
+      <button class="campo-interesse" type="button" aria-pressed="false" hidden>Registrar interesse</button>
+      <p class="campo-local">A simulação guarda sua escolha neste aparelho.</p>
+      <p class="campo-resposta" role="status"></p>
+    </div>
+  </div>
+  <div class="campo-programa">
+    <Subtitulo class="campo-subtitulo">Programa</Subtitulo>
+    <div>
+      {programa.map(([tema, descricao]) => <details><summary>{tema}</summary><p>{descricao}</p></details>)}
+      <details class="campo-faq"><summary>Dúvidas frequentes</summary>
+        <dl>
+          <dt>Preciso de câmera profissional?</dt><dd>Você pode fazer os exercícios com o celular ou com uma câmera que já use.</dd>
+          <dt>Preciso ter experiência?</dt><dd>O percurso começa pela observação da luz e segue até a edição da primeira série.</dd>
+        </dl>
+      </details>
+    </div>
+  </div>
+</article>
+<script>
+  const chave = 'neuron-labs:demo-campo:interesse';
+  const botao = document.querySelector<HTMLButtonElement>('.campo-interesse');
+  const resposta = document.querySelector<HTMLElement>('.campo-resposta');
+  if (botao && resposta) {
+    function atualizar(marcado: boolean) {
+      if (!botao) return;
+      botao.setAttribute('aria-pressed', String(marcado));
+      botao.textContent = marcado ? 'Remover interesse' : 'Registrar interesse';
+    }
+
+    let ativo = false;
+    try { ativo = localStorage.getItem(chave) === 'sim'; } catch {}
+    atualizar(ativo);
+    botao.hidden = false;
+    botao.addEventListener('click', () => {
+      ativo = !ativo;
+      atualizar(ativo);
+      try {
+        if (ativo) localStorage.setItem(chave, 'sim');
+        else localStorage.removeItem(chave);
+        resposta.textContent = ativo ? 'Interesse salvo neste aparelho.' : 'Registro removido deste aparelho.';
+      } catch {
+        resposta.textContent = ativo ? 'Interesse marcado apenas nesta visita. O armazenamento local está indisponível.' : 'Registro removido desta visita.';
+      }
+    });
+  }
+</script>

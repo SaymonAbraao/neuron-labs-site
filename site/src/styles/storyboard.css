@@ -1,0 +1,175 @@
+/* A caixa final reserva espaço desde a entrada. Só as folhas e a oferta se movem. */
+.abertura-storyboard .hero-layout {
+  grid-template-areas: "legenda legenda" "oferta amostra";
+  row-gap: clamp(.75rem, 2vw, 2rem);
+  padding-block: clamp(1.1rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem);
+}
+.abertura-storyboard .legenda-demo {
+  grid-area: legenda;
+  width: 100%;
+  margin: 0;
+  height: 3rem;
+  position: relative;
+  z-index: 4;
+}
+.abertura-storyboard .convite { grid-area: oferta; }
+.abertura-storyboard .esboco { grid-area: amostra; }
+.abertura-storyboard .area-montagem { aspect-ratio: 1.37; }
+.abertura-storyboard .area-montagem .encaixe {
+  width: calc(82% - 1.85rem);
+  aspect-ratio: 1.75;
+  right: calc(1rem + 2%);
+  top: 28%;
+  bottom: auto;
+}
+.abertura-storyboard .planos {
+  --aberto: 1;
+  transform: perspective(1600px) rotateX(calc(3deg + var(--peso-y, 0deg)))
+    rotateY(calc(-5deg + var(--peso-x, 0deg))) rotateZ(-5deg);
+}
+.abertura-storyboard .guia, .abertura-storyboard .papel { visibility: visible; }
+.abertura-storyboard .guia { transform: translate(-18%, -29%); }
+.abertura-storyboard .papel {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  transform: translate(-8.5%, -14%);
+}
+.papel .tinta, .papel .trama-papel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tinta path {
+  fill: none;
+  stroke: #e3ceac;
+  stroke-width: 123;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trama-papel { color: #56432e; stroke: currentColor; opacity: .68; }
+.gesto-cor {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.amostras-cor, .cursor-cena {
+  position: absolute;
+  left: 11%;
+  top: 14.6%;
+}
+.amostras-cor {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  margin: -15px 0 0 -15px;
+  background: #f8f2f2;
+  box-shadow: 0 4px 14px #08112a45;
+  border-radius: 4px;
+}
+.amostras-cor i { width: 20px; height: 20px; background: #e3ceac; border: 1px solid #9e8561; }
+.amostras-cor i:nth-child(2) { background: #ad6543; border-color: #965234; }
+.amostras-cor i:nth-child(3) { background: #613f32; border-color: #613f32; }
+.cursor-cena { width: 24px; height: 30px; transform-origin: 2px 2px; }
+
+/* O desenho é opaco no primeiro instante. A reserva também cobre o tempo até o JS iniciar. */
+@media (prefers-reduced-motion: no-preference) {
+  .preparar:not(.em-intro) .abertura-storyboard .convite { opacity: 0; pointer-events: none; }
+  .em-intro .abertura-storyboard .convite {
+    animation: revelar-oferta .62s 5.33s both;
+    pointer-events: none;
+  }
+  .em-intro .abertura-storyboard .convite:focus-within { opacity: 1; animation: none; }
+  .em-intro .abertura-storyboard .palco {
+    animation: deslocar-catalogo 1s 4.85s cubic-bezier(.58,0,.19,1) both;
+  }
+  .em-intro .abertura-storyboard .planos {
+    animation: orientar 1s 4.85s ease-in-out backwards;
+  }
+  .em-intro .abertura-storyboard .guia, .em-intro .abertura-storyboard .papel {
+    animation: separar 1s 4.85s cubic-bezier(.4,0,.19,1) backwards;
+  }
+  .em-intro .abertura-storyboard .gesto-cor {
+    display: block;
+    pointer-events: none;
+    animation: mostrar-amostras 1.4s 1.80s linear both;
+  }
+  .em-intro .cursor-cena { animation: escolher-tinta .85s 1.95s both; }
+  .em-intro .amostras-cor i:first-child { animation: marcar-tinta .34s 2.48s both; }
+  .em-intro .tinta path {
+    stroke-dasharray: 1;
+    animation: pintar-papel 1.16s 2.53s cubic-bezier(.32,0,.54,1) both;
+  }
+  .em-intro .trama-papel { animation: registrar-esboco .3s 3.47s both; }
+  .em-intro .abertura-storyboard .folha { animation: assentar-folha .4s 3.65s both; }
+  .em-intro .folha-cab span, .em-intro .descricao-peca > :not(i), .em-intro .folha figcaption span {
+    animation: compor-texto .46s 3.69s both;
+  }
+  .em-intro .descricao-peca strong { animation-delay: 3.84s; }
+  .em-intro .folha figcaption span { animation-delay: 4s; }
+  .em-intro .folha-cab, .em-intro .folha figcaption { border-color: transparent; position: relative; }
+  .em-intro .folha-cab::after, .em-intro .folha figcaption::before {
+    content: "";
+    height: 1px;
+    background: #806b55;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    transform-origin: left;
+    animation: riscar-regua .4s 4.05s both;
+  }
+  .em-intro .folha figcaption::before { top: 0; bottom: auto; animation-delay: 4.16s; }
+  .em-intro .descricao-peca i { transform-origin: left; animation: riscar-regua .4s 4.06s both; }
+  .em-intro .janela-foto { animation: imprimir-foto .58s 4.19s cubic-bezier(.18,.42,.35,1) both; }
+}
+@keyframes deslocar-catalogo {
+  from { transform: translate(var(--centro-x),var(--centro-y)) scale(var(--escala-inicial, 1.16)); }
+  to { transform: translate(0,0) scale(1); }
+}
+@keyframes revelar-oferta {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mostrar-amostras {
+  0%, 100% { opacity: 0; }
+  12%, 81% { opacity: 1; }
+}
+@keyframes escolher-tinta {
+  0% { opacity: 0; transform: translate(80px,54px); }
+  23% { opacity: 1; }
+  65%, 100% { opacity: 1; transform: translate(0,0) scale(1); }
+  76% { transform: scale(.80); }
+}
+@keyframes marcar-tinta {
+  0% { outline: 0 solid #38271a; }
+  100% { outline: 2px solid #38271a; }
+}
+@keyframes pintar-papel {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes registrar-esboco { from { opacity: 0; } to { opacity: .68; } }
+@keyframes assentar-folha { from { opacity: 0; } to { opacity: 1; } }
+@keyframes compor-texto { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes riscar-regua { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes imprimir-foto { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+@media (max-width: 760px) {
+  .abertura-storyboard .hero-layout {
+    grid-template-areas: "legenda" "amostra" "oferta";
+    padding-block: .75rem 2rem;
+    row-gap: .6rem;
+  }
+  .abertura-storyboard .area-montagem { aspect-ratio: 1.37; }
+  .abertura-storyboard .palco { --escala-inicial: 1.06; }
+  .abertura-storyboard .convite { margin-top: .5rem; }
+  .amostras-cor i { width: 15px; height: 15px; }
+  .amostras-cor { margin: -12.5px 0 0 -12.5px; }
+  .cursor-cena { width: 20px; height: 26px; }
+}

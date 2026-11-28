@@ -1,0 +1,13 @@
+---
+interface Props {
+  id: string;
+  descricao: string;
+  contexto?: boolean;
+}
+const { id, descricao, contexto = false } = Astro.props;
+const arquivo = '/previas/' + id + (contexto ? '-detalhe' : '');
+---
+<picture>
+  <source media="(max-width: 620px)" srcset={arquivo + '-390.webp'} width="390" height="844" />
+  <img src={arquivo + '-1440.webp'} width="1440" height="900" alt={descricao} loading="lazy" decoding="async" />
+</picture>

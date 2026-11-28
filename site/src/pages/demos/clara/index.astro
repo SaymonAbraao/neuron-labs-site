@@ -1,0 +1,147 @@
+---
+import retrato from './retrato.webp?url';
+import inter from '../../../../estudos/ativos/InterVariable.woff2?url';
+const duvidas = [
+  ['Preciso saber o que dizer?', 'Você pode começar contando o que fez pensar em procurar uma conversa. Também há espaço para chegar com perguntas ou ficar um pouco em silêncio.'],
+  ['Como é o primeiro encontro?', 'É um momento para conhecer a proposta, falar sobre o que você procura e esclarecer como os encontros podem funcionar.'],
+  ['Posso conhecer os formatos?', 'Sim. Abaixo você pode explorar como seria começar presencialmente ou por uma chamada de vídeo neste consultório fictício.'],
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Clara Psicologia, conceito fictício de um consultório. Conheça a abordagem e explore uma primeira conversa." />
+    <meta name="theme-color" content="#f7f4eb" />
+    <title>Clara Psicologia · Um espaço para ser você</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23474d38'/%3E%3Ctext x='8' y='25' font-size='28' font-style='italic' font-family='serif' fill='%23f7f4eb'%3Ec%3C/text%3E%3C/svg%3E" />
+    <style is:inline set:html={'@font-face{font-family:ClaraSans;src:url("'+inter+'") format("woff2");font-weight:100 900;font-display:swap}'}></style>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <div class="conceito"><a href="/#vitrine-clara">← Neuron Labs</a><span>Conceito fictício</span></div>
+    <header>
+      <a class="assinatura" href="#conteudo" aria-label="Clara Psicologia, início"><em>clara</em><span>psicologia</span></a>
+      <nav aria-label="Navegação do consultório"><a href="#sobre">Sobre</a><a href="#abordagem">Abordagem</a><a href="#duvidas">Dúvidas</a></nav>
+      <a class="contorno" href="#conversa">Primeira conversa <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <section class="abertura">
+        <div class="chamada">
+          <p class="servico">Psicoterapia individual</p>
+          <h1>Um espaço<br /> para <em>ser você.</em></h1>
+          <p class="intro">Sou Clara. Aqui, a conversa começa pelo que faz sentido para você, no seu tempo.</p>
+          <a class="botao" href="#conversa">Conhecer a primeira conversa <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <img src={retrato} alt="Retrato ilustrativo de Clara, em um consultório iluminado pela luz da janela." width="900" height="1125" fetchpriority="high" />
+          <figcaption><em>Clara</em><span>Psicologia</span></figcaption>
+        </figure>
+      </section>
+      <section class="sobre pagina" id="sobre">
+        <p class="rotulo">Sobre Clara</p>
+        <div><h2>Antes de qualquer coisa,<br />uma <em>boa escuta.</em></h2>
+        <p>Gosto de começar pelo cotidiano. Às vezes, uma conversa sobre o trabalho, uma relação ou uma escolha abre espaço para falar do que é mais difícil colocar em palavras.</p></div>
+      </section>
+      <section class="abordagem pagina" id="abordagem">
+        <div><p class="rotulo">A abordagem</p><h2>Como caminhamos <em>juntos.</em></h2></div>
+        <div class="passos">
+          <article><h3>Chegar como você está</h3><p>O primeiro encontro abre espaço para perguntas, expectativas e para conhecer a proposta de atendimento.</p></article>
+          <article><h3>Encontrar seu ritmo</h3><p>Os temas surgem da sua experiência. Ao longo dos encontros, conversamos sobre quais caminhos vale aprofundar.</p></article>
+        </div>
+      </section>
+      <section class="duvidas pagina" id="duvidas">
+        <h2>Algumas <em>dúvidas.</em></h2>
+        <div>{duvidas.map(([pergunta,resposta]) => <details><summary>{pergunta}</summary><p>{resposta}</p></details>)}</div>
+      </section>
+      <section id="conversa" class="conversa pagina" tabindex="-1">
+        <div><p class="rotulo">Primeira conversa</p><h2>Por onde gostaria <em>de começar?</em></h2><p>Explore os formatos deste consultório fictício. A escolha fica nesta tela.</p></div>
+        <fieldset>
+          <legend>Escolha um formato</legend>
+          <label><input type="radio" name="formato" value="presencial" checked /> Presencial</label>
+          <label><input type="radio" name="formato" value="online" /> Online</label>
+          <div class="resumo presencial"><h3>No consultório</h3><p>O primeiro encontro começa com uma apresentação do espaço. Você pode conhecer Clara e perguntar como funcionam as próximas conversas.</p></div>
+          <div class="resumo online"><h3>Por videochamada</h3><p>Escolha um lugar reservado e confortável. A primeira conversa começa com um momento para ajustar som e imagem e conhecer a proposta.</p></div>
+        </fieldset>
+      </section>
+    </main>
+    <footer><span class="assinatura"><em>clara</em><span>psicologia</span></span><a href="/#vitrine-clara">Voltar à vitrine da Neuron Labs ↗</a></footer>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { background: #f7f4eb; color: #363e30; scroll-padding-block: 1rem; }
+  body { margin: 0; font: 400 1rem/1.55 ClaraSans, Arial, sans-serif; --papel: #f7f4eb; --tinta: #363e30; --verde: #474e39; --linha: #c6c7b8; --espaco: max(6vw, calc((100vw - 83rem)/2)); }
+  a { color: inherit; text-underline-offset: .3em; }
+  :global(:focus-visible) { outline: 3px solid #ad4a26; outline-offset: 3px; }
+  p,h1,h2,h3,figure { margin: 0; }
+  h1,h2,h3,figcaption em,.assinatura em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+  h1,h2 { letter-spacing: -.063em; line-height: 1.01; }
+  .skip { position: absolute; top: -6rem; left: 1rem; padding: .5rem; color: var(--papel); background: var(--tinta); z-index: 2; }
+  .skip:focus { top: .2rem; }
+  .conceito { display: flex; justify-content: space-between; background: #e6e7db; padding: .3rem var(--espaco); color: #454e3c; font-size: .75rem; }
+  .conceito a { text-decoration: none; }
+  header,footer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.05rem var(--espaco); }
+  header { border-bottom: 1px solid var(--linha); }
+  .assinatura { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; text-decoration: none; }
+  .assinatura em { font-size: 3.1rem; letter-spacing: -.095em; line-height: .85; }
+  .assinatura span { margin: .3rem 0 0 .22rem; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+  nav { display: flex; gap: clamp(1rem,3vw,3rem); }
+  nav a,.contorno,.botao { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 44px; text-decoration: none; font-size: .9rem; }
+  nav a:hover,footer a:hover,.conceito a:hover { text-decoration: underline; }
+  .contorno,.botao { padding: .65rem 1.3rem; border-radius: 2rem; border: 1px solid var(--verde); }
+  .botao { background: var(--verde); color: var(--papel); }
+  .contorno:hover,.botao:hover { background: #30392b; color: #fff; }
+  .abertura { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); align-items: center; gap: clamp(1rem,5vw,7rem); max-width: 104rem; margin: auto; padding: clamp(2rem,4.3vw,5rem) var(--espaco) clamp(2.5rem,4vw,4rem); }
+  .servico,.rotulo { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 550; }
+  .servico::before { content: ''; display: inline-block; vertical-align: middle; width: 2.2rem; height: 1px; margin-right: .8rem; background: currentColor; }
+  h1 { font-size: clamp(4.3rem,7.9vw,8.6rem); margin: 1.2rem 0; }
+  .intro { max-width: 32ch; font-size: clamp(1.06rem,1.35vw,1.34rem); line-height: 1.55; }
+  .chamada .botao { margin-top: 1.6rem; }
+  figure { position: relative; }
+  figure img { display: block; width: 100%; height: clamp(25rem,39vw,36rem); object-fit: cover; object-position: 54% 34%; border-radius: 48% 48% .2rem .2rem; }
+  figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-top: .55rem; }
+  figcaption em { font-size: 1.55rem; line-height: 1.2; }
+  figcaption span { color: #555d4b; font-size: .78rem; }
+  .pagina { padding: clamp(2.6rem,6vw,6rem) var(--espaco); }
+  h2 { font-size: clamp(2.55rem,4.65vw,5rem); }
+  h3 { font-size: clamp(1.65rem,2vw,2.3rem); line-height: 1.18; letter-spacing: -.043em; }
+  .sobre,.abordagem,.duvidas,.conversa { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(1.5rem,6vw,6rem); }
+  .sobre { border-block: 1px solid var(--linha); background: #e5e6d8; }
+  .pagina p:not(.rotulo) { max-width: 48ch; margin-top: 1rem; }
+  .abordagem .rotulo,.conversa .rotulo { margin-bottom: 1rem; }
+  .passos article { border-top: 1px solid var(--linha); padding: 1rem 0; }
+  .passos article + article { margin-top: 1rem; }
+  .duvidas { border-top: 1px solid var(--linha); }
+  details { border-bottom: 1px solid var(--linha); padding: .45rem 0; }
+  summary { cursor: pointer; padding: .7rem 0; font-size: 1.08rem; }
+  details p { padding-bottom: 1rem; }
+  .conversa { background: #444e3a; color: var(--papel); }
+  .conversa:focus-visible, .conversa :focus-visible { outline-color: var(--papel); }
+  fieldset { border: 1px solid #acb19d; border-radius: .35rem; margin: 0; padding: clamp(1rem,2vw,2rem); }
+  legend { padding: 0 .45rem; }
+  label { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; padding-right: .9rem; cursor: pointer; }
+  input { accent-color: #dce8b8; width: 1.1rem; height: 1.1rem; }
+  .resumo { padding-top: 1.05rem; border-top: 1px solid #89937e; margin-top: .7rem; }
+  fieldset:has([value=presencial]:checked) .online,fieldset:has([value=online]:checked) .presencial { display: none; }
+  footer { padding-block: 1.8rem; }
+  footer a { font-size: .9rem; }
+  @media (max-width: 730px) {
+    body { --espaco: 1.25rem; }
+    header { flex-wrap: wrap; padding-block: .7rem .1rem; gap: .35rem; }
+    nav { order: 1; width: 100%; justify-content: space-between; max-width: 26rem; }
+    nav a { min-height: 38px; }
+    .assinatura em { font-size: 2.65rem; }
+    .contorno { padding: .45rem .85rem; font-size: .85rem; }
+    .abertura { grid-template-columns: 1fr; padding-top: 1.8rem; gap: 1.6rem; }
+    h1 { font-size: clamp(3.55rem,12.5vw,5.5rem); margin: .8rem 0; }
+    .chamada .botao { margin-top: 1rem; }
+    figure { width: min(100%,28rem); justify-self: center; }
+    figure img { height: clamp(17rem,70vw,24rem); object-position: 50% 30%; border-radius: 8rem 8rem .2rem .2rem; }
+    .sobre,.abordagem,.duvidas,.conversa { grid-template-columns: 1fr; }
+    footer { flex-wrap: wrap; }
+  }
+</style>

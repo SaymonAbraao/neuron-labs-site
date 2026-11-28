@@ -9,8 +9,8 @@
   display:flex; align-items:center; justify-content:space-between; gap:1rem;
 }
 .catalogo-barra { border-top:1px solid #a6acb6; padding:.75rem 0; }
-.catalogo-barra h3 { margin:0; font-size:1rem; letter-spacing:-.025em; }
-.catalogo-barra h3 span { font-size:.875rem; font-weight:450; color:#475268; }
+.catalogo-barra h2 { margin:0; font-size:1rem; letter-spacing:-.025em; }
+.catalogo-barra h2 span { font-size:.875rem; font-weight:450; color:#475268; }
 .catalogo button { border:0; background:transparent; color:inherit; }
 .catalogo button:focus-visible, .amostras input:focus-visible + span { outline:3px solid currentColor; outline-offset:2px; }
 .catalogo button:hover { text-decoration:underline; text-underline-offset:.2em; }
@@ -62,3 +62,7 @@
   .catalogo-barra, .catalogo-saida { margin-inline:var(--gutter); }
   .catalogo-barra { min-height:3.5rem; }
 }
+
+.orcamento-vao { margin-top:1rem; border-top:1px solid #89715c; }
+.orcamento-vao summary { cursor:pointer; min-height:44px; padding:.7rem 0; font-weight:630; }
+.orcamento-vao p { max-width:34ch; font-size:.94rem; line-height:1.45; }

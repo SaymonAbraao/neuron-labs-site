@@ -1,0 +1,166 @@
+<section class="solucoes" id="servicos" aria-labelledby="titulo-solucoes" tabindex="-1">
+  <div class="sol-inner">
+    <div class="sol-corpo">
+      <header class="sol-intro">
+        <p class="sol-rotulo">Soluções</p>
+        <h2 id="titulo-solucoes">O que seu site precisa fazer?</h2>
+        <p>Criamos sites sob medida para empresas que precisam explicar o que fazem, receber contatos ou dar mais visibilidade ao que vendem.</p>
+        <a class="sol-link" href="#demonstracao">Ver projetos na vitrine <span aria-hidden="true">↓</span></a>
+      </header>
+
+      <div class="sol-ofertas">
+        <article class="sol-oferta">
+          <div>
+            <h3>Sites institucionais e landing pages</h3>
+            <p>Para empresas de serviços e equipes que precisam apresentar o negócio ou divulgar uma oferta específica.</p>
+          </div>
+          <dl class="sol-entregas">
+            <div>
+              <dt>Site institucional</dt>
+              <dd>Organize os serviços em páginas e facilite pedidos de orçamento.</dd>
+            </div>
+            <div>
+              <dt>Landing page</dt>
+              <dd>Reúna a oferta, as dúvidas frequentes e a captação de contatos numa página.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="sol-oferta">
+          <div>
+            <h3>Vitrine digital</h3>
+            <p>Para marcas e fornecedores que querem apresentar produtos com mais detalhe antes de uma consulta ou orçamento.</p>
+          </div>
+          <dl class="sol-entregas">
+            <div>
+              <dt>Catálogo sob medida</dt>
+              <dd>Organize o mix por categoria, mostre fotos, fichas e variações e facilite o pedido de orçamento.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <a class="sol-link sol-briefing" href="#briefing">Descrever meu projeto <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <aside class="consulta" aria-labelledby="titulo-sistemas">
+      <div>
+        <h3 id="titulo-sistemas">Sistemas web sob consulta</h3>
+        <p>Para equipes que precisam organizar rotinas internas, como acompanhar solicitações por responsável e etapa. Avaliamos o fluxo antes de definir o escopo.</p>
+      </div>
+      <a class="sol-link" href="#briefing-sistema">Descrever minha operação <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .solucoes {
+    background: var(--warm);
+    padding: clamp(2.5rem, 6vw, 6.25rem) var(--gutter);
+    outline-offset: -4px;
+  }
+  .sol-inner {
+    max-width: 86rem;
+    margin-inline: auto;
+  }
+  .sol-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .sol-rotulo {
+    color: var(--blue);
+    font-size: .95rem;
+    font-weight: 650;
+  }
+  .sol-intro h2 {
+    margin: .65rem 0 1.15rem;
+    font-size: clamp(2.85rem, 5vw, 5.2rem);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .sol-intro > p:not(.sol-rotulo) {
+    max-width: 38ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    line-height: 1.45;
+  }
+  .sol-intro .sol-link { margin-top: .75rem; }
+  .sol-ofertas { border-top: 1px solid #adb4c0; }
+  .sol-oferta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    border-bottom: 1px solid #adb4c0;
+    padding-block: clamp(1.3rem, 3vw, 2.65rem);
+  }
+  .sol-oferta h3 {
+    margin: 0 0 .65rem;
+    font-size: clamp(1.65rem, 2.6vw, 2.8rem);
+    font-weight: 590;
+    line-height: 1.03;
+    letter-spacing: -.05em;
+  }
+  .sol-oferta p, .sol-entregas dd {
+    max-width: 42ch;
+    line-height: 1.48;
+  }
+  .sol-entregas {
+    display: grid;
+    align-content: start;
+    gap: .9rem;
+    margin: 0;
+  }
+  .sol-entregas dt {
+    color: var(--blue);
+    font-weight: 650;
+  }
+  .sol-entregas dd { margin: .12rem 0 0; }
+  .sol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6em;
+    min-height: 44px;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+  .sol-link:hover { color: var(--blue); }
+  .sol-briefing { margin-top: .6rem; }
+  .consulta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem 2rem;
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+    padding: 1.2rem clamp(1rem, 3vw, 2.6rem);
+    background: #e5e9ef;
+    border-left: 3px solid var(--blue);
+  }
+  .consulta h3 {
+    margin: 0 0 .28rem;
+    font-size: 1.2rem;
+    letter-spacing: -.025em;
+  }
+  .consulta p { max-width: 63ch; font-size: .96rem; }
+  .consulta .sol-link { flex: none; font-size: .93rem; }
+
+  @media (max-width: 900px) {
+    .sol-corpo { grid-template-columns: minmax(0, 1fr); }
+    .sol-intro h2 { max-width: 13ch; text-wrap: initial; }
+  }
+  @media (max-width: 560px) {
+    .sol-oferta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: .9rem;
+    }
+    .sol-entregas { border-left: 1px solid #adb4c0; padding-left: 1rem; }
+    .consulta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .25rem;
+    }
+  }
+</style>

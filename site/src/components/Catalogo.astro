@@ -7,7 +7,7 @@ const primeira = colecao[0];
 <div class="catalogo" id="colecao" tabindex="-1" aria-labelledby="titulo-colecao" role="region">
   <div class="catalogo-largura">
     <div class="catalogo-barra">
-      <h3 id="titulo-colecao">Catálogo Vão <span>/ Demonstração fictícia</span></h3>
+      <h2 id="titulo-colecao">Catálogo Vão <span>/ Demonstração fictícia</span></h2>
       <button class="alternar-previa" type="button" aria-haspopup="dialog" hidden>Prévia no celular <span aria-hidden="true">↗</span></button>
     </div>
     <div class="catalogo-alojamento">
@@ -28,7 +28,7 @@ const primeira = colecao[0];
           </figure>
           <div class="catalogo-ficha">
             <p class="catalogo-categoria">{primeira.categoria}</p>
-            <h4 class="catalogo-nome">{primeira.nome}</h4>
+            <h3 class="catalogo-nome">{primeira.nome}</h3>
             <p class="catalogo-descricao">{primeira.descricao}</p>
             <fieldset class="amostras" hidden>
               <legend>Acabamento</legend>
@@ -36,12 +36,16 @@ const primeira = colecao[0];
                 <label><input type="radio" name="acabamento-vao" value={nome} checked={i === 0} /><span>{nome}</span></label>
               )}
             </fieldset>
+            <details class="orcamento-vao">
+              <summary>Preparar orçamento da peça</summary>
+              <p><strong class="produto-orcamento">{primeira.nome} · Natural</strong><br />Consulta de valor e disponibilidade para uma unidade. Este resumo é local e não é enviado.</p>
+            </details>
             <p class="catalogo-status" role="status"></p>
           </div>
         </div>
       </article>
     </div>
-    <div class="catalogo-saida"><a class="voltar" href="#servicos">Conhecer os serviços ↓</a></div>
+    <div class="catalogo-saida"><a class="voltar" href="/#servicos">Soluções da Neuron Labs ↗</a></div>
   </div>
   <dialog class="catalogo-dialogo" aria-labelledby="nome-previa">
     <div class="catalogo-dialogo-barra"><strong id="nome-previa">Prévia no celular <small>· Estúdio fictício</small></strong><button type="button" class="fechar-previa">Fechar <span aria-hidden="true">×</span></button></div>

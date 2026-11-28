@@ -2,7 +2,6 @@
 (() => {
   const planes = document.querySelector<HTMLElement>('.planos')!;
   const travel = document.querySelector<HTMLElement>('.trajeto')!;
-  const tip = document.querySelector<HTMLElement>('.ponta')!;
   const enabled = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   let active = false;
   let frame = 0;
@@ -15,8 +14,6 @@
     frame = 0;
     active = false;
     load = 0;
-    tip.hidden = true;
-    planes.classList.remove('pressionado');
     planes.style.removeProperty('--peso-x');
     planes.style.removeProperty('--peso-y');
   }
@@ -34,7 +31,6 @@
     const v = Math.max(0, Math.min(1, (y - bounds.top) / bounds.height));
     planes.style.setProperty('--peso-x', ((u - .5) * 6 * load).toFixed(2) + 'deg');
     planes.style.setProperty('--peso-y', ((.5 - v) * 6 * load).toFixed(2) + 'deg');
-    tip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     const moving = Math.abs(x - targetX) + Math.abs(y - targetY) > .18;
     frame = (!active || moving || load < .998) ? requestAnimationFrame(tick) : 0;
   }
@@ -53,9 +49,6 @@
       bounds = travel.getBoundingClientRect();
       if (!load) { x = targetX; y = targetY; }
       active = true;
-      tip.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      tip.hidden = false;
-      planes.classList.add('pressionado');
     }
     wake();
   }
@@ -64,7 +57,6 @@
   planes.addEventListener('pointerleave', () => {
     if (!active) return;
     active = false;
-    tip.hidden = true;
     wake();
   });
   window.addEventListener('scroll', () => { if (load || active) reset(); }, {passive:true});

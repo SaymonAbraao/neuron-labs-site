@@ -1,0 +1,45 @@
+---
+import '../styles/demos-editoriais.css';
+import patio from '../assets/linha-patio.webp?url';
+
+interface Props { pagina?: boolean }
+const { pagina = false } = Astro.props;
+const Titulo = pagina ? 'h1' : 'h3';
+const Subtitulo = pagina ? 'h2' : 'h4';
+const projetos = [
+  { tipo: 'Residencial', nome: 'Interiores residenciais', escopo: 'Layout dos ambientes, iluminação e definição de materiais e revestimentos.' },
+  { tipo: 'Comercial', nome: 'Espaços comerciais', escopo: 'Fluxo de clientes, áreas de atendimento e postos de trabalho.' },
+];
+---
+<article class="demo-linha" aria-label="Linha, estúdio de arquitetura fictício">
+  <header class="linha-marca"><span>linha.</span><span>Arquitetura</span></header>
+  <div class="linha-edicao">
+    <div class="linha-abre">
+      <Titulo class="linha-titulo">Arquitetura para habitar.</Titulo>
+      <p>Desenhamos casas e espaços de trabalho a partir da luz, da circulação e dos usos de cada ambiente.</p>
+    </div>
+    <figure class="linha-patio">
+      <img src={patio} width="1380" height="920" loading={pagina ? 'eager' : 'lazy'} decoding="async" alt="Pátio com piso verde, escada lateral e copa de árvore projetando sombras sobre a parede de terra." />
+    </figure>
+    <div class="linha-servicos">
+      <fieldset class="linha-opcoes">
+        <legend>Que tipo de projeto você precisa?</legend>
+        {projetos.map(({ tipo }, i) => <label><input type="radio" name="tipo-linha" value={tipo} checked={i === 0} /><span>{tipo}</span></label>)}
+      </fieldset>
+      {projetos.map(({ tipo, nome, escopo }) => (
+        <div class="linha-escopo" data-escopo={tipo}>
+          <Subtitulo class="linha-subtitulo">{nome}</Subtitulo>
+          <p>{escopo}</p>
+          <details class="linha-pedido">
+            <summary>Preparar orçamento</summary>
+            <div>
+              <strong>Rascunho de orçamento · {tipo}</strong>
+              <p>Gostaria de um projeto de {nome.toLowerCase()} que inclua {escopo.charAt(0).toLowerCase() + escopo.slice(1)}</p>
+              <small>Simulação local. O pedido fica nesta página.</small>
+            </div>
+          </details>
+        </div>
+      ))}
+    </div>
+  </div>
+</article>

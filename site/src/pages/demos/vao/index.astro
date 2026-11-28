@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Catalogo from '../../../components/Catalogo.astro';
+---
+<Base titulo="Vão · Conceito de catálogo | Neuron Labs" descricao="Catálogo demonstrativo de um estúdio fictício. Explore a coleção e prepare um orçamento de exemplo no seu aparelho.">
+  <header class="retorno"><a href="/#vitrine-vao">← Vitrine da Neuron Labs</a></header>
+  <main><h1>Vão <span>/</span> Catálogo digital</h1><Catalogo /></main>
+</Base>
+<style>
+  .retorno, h1 { margin-inline:auto; width:min(calc(100% - 2 * var(--gutter)),72rem); }
+  .retorno a { display:inline-flex; min-height:48px; align-items:center; font-weight:600; text-decoration:underline; text-underline-offset:.3em; }
+  h1 { margin-block:1.35rem; font-size:clamp(2.25rem,4.5vw,4.25rem); }
+  h1 span { color:var(--blue); }
+</style>
