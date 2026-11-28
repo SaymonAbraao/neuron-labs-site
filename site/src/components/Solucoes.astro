@@ -1,0 +1,47 @@
+---
+const solucoes = [
+  { nome: 'Site institucional', objetivo: 'Apresentar a empresa', contexto: 'Para quem precisa explicar serviços e ajudar um cliente a escolher com quem trabalhar.', entrega: 'páginas da empresa e dos serviços, navegação entre especialidades e caminho até o orçamento.', link: 'Conhecer o Linha', alvo: '#vitrine-linha' },
+  { nome: 'Landing page', objetivo: 'Captar interesse', contexto: 'Para lançar um curso, divulgar um evento ou concentrar uma campanha em uma única oferta.', entrega: 'uma página com a proposta, os detalhes que orientam a decisão e uma chamada para o canal de interesse definido no projeto.', link: 'Explorar o Campo', alvo: '#vitrine-campo' },
+  { nome: 'Catálogo digital', objetivo: 'Organizar produtos', contexto: 'Para quem apresenta uma linha de produtos e precisa saber qual item o visitante quer cotar.', entrega: 'coleções, fichas com imagens e especificações e um pedido de orçamento que identifica o produto escolhido.', link: 'Ver um catálogo', alvo: '#vitrine-vao' }
+];
+---
+<section class="solucoes" id="servicos" aria-labelledby="titulo-solucoes" tabindex="-1">
+  <div class="sol-inner">
+    <div class="sol-intro">
+      <p>Soluções</p>
+      <h2 id="titulo-solucoes">O que seu site<br /> precisa fazer?</h2>
+    </div>
+    <div class="indice-solucoes">
+      {solucoes.map(item => (
+        <article class="sol-linha">
+          <div><p class="sol-objetivo">{item.objetivo}</p><h3>{item.nome}</h3></div>
+          <div class="sol-texto"><p>{item.contexto}</p><p><strong>Você recebe</strong> {item.entrega}</p></div>
+          <a href={item.alvo}>{item.link} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+    <aside class="consulta" aria-labelledby="titulo-sistemas">
+      <div><h3 id="titulo-sistemas">Sistemas web sob consulta</h3><p>Se a necessidade está dentro da empresa, avaliamos o fluxo com a equipe. Um exemplo é organizar solicitações por responsável e etapa.</p></div>
+      <a href="#briefing-sistema">Descrever minha operação <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</section>
+<style>
+  .solucoes { background:var(--warm);padding:clamp(3rem,6vw,6rem) var(--gutter); outline-offset:-4px; }
+  .sol-inner { max-width:88rem; margin:auto; }
+  .sol-intro { display:grid; grid-template-columns:1fr 2fr; gap:2rem; align-items:start; margin-bottom:clamp(2.1rem,4vw,4rem); }
+  .sol-intro p { padding-top:.5rem; font-size:1.1rem; font-weight:620; color:var(--blue); }
+  .sol-intro h2 { font-size:clamp(3rem,6.15vw,6.4rem); font-weight:560; line-height:.98; letter-spacing:-.065em; }
+  .sol-linha { display:grid; grid-template-columns:1fr 1.36fr .61fr; gap:2rem; align-items:baseline; border-top:1px solid #adb4c0; padding:1.65rem 0 1.85rem; }
+  .sol-objetivo { color:var(--blue); font-size:.85rem; font-weight:620; margin-bottom:.32rem; }
+  .sol-linha h3 { font-size:clamp(1.6rem,2.8vw,3rem); font-weight:580; line-height:1.08; letter-spacing:-.052em; margin:0; }
+  .sol-texto { max-width:55ch; }.sol-texto p:first-child { font-size:clamp(1.03rem,1.35vw,1.3rem); line-height:1.45;letter-spacing:-.02em; }
+  .sol-texto p + p { margin-top:.65rem; color:#465167; font-size:.95rem; }.sol-texto strong { color:var(--navy); }
+  .sol-linha a,.consulta a { display:inline-flex;align-items:center;justify-self:end;gap:.65rem;min-height:44px;font-weight:630;text-decoration:underline;text-underline-offset:.3em; }
+  .sol-linha a:hover,.consulta a:hover { color:var(--blue); }
+  .consulta { padding:1.25rem clamp(1rem,2.5vw,2.4rem); background:#e5e9ef; display:flex; justify-content:space-between; align-items:center; gap:2rem; }
+  .consulta h3 { margin:0 0 .25rem; font-size:1.18rem; letter-spacing:-.03em; }.consulta p { max-width:64ch; font-size:.96rem; }.consulta a { flex:none; font-size:.93rem; }
+  @media(max-width:760px) {
+    .sol-intro,.sol-linha { grid-template-columns:1fr; gap:.8rem; }.sol-intro p { padding:0; }.sol-linha { padding:1.35rem 0; }.sol-linha a { justify-self:start; }.consulta { flex-direction:column; align-items:flex-start; gap:.4rem; }
+  }
+</style>

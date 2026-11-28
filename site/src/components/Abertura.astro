@@ -1,25 +1,25 @@
 ---
-import Catalogo from './Catalogo.astro';
 import banco from '../../estudos/ativos/banco-dobra.webp?url';
 ---
 <section class="abertura" aria-labelledby="oferta">
-  <button class="pular-montagem" type="button" hidden>Pular montagem</button>
   <div class="hero-layout">
     <div class="convite">
-      <h1 id="oferta" tabindex="-1">Sites feitos<br>sob medida<span>.</span></h1>
-      <p>Da primeira ideia à página pronta. Criamos sites que mostram o que sua empresa faz e abrem caminho para uma conversa.</p>
-      <div class="acoes-hero"><a class="acao" href="#contato">Conversar sobre meu site</a><a class="explorar" href="#demonstracao">Ver demonstração <span aria-hidden="true">↓</span></a></div>
+      <h1 id="oferta" tabindex="-1">Sites sob medida para empresas<span>.</span></h1>
+      <p>Do primeiro esboço ao site no ar, a Neuron Labs desenha e desenvolve páginas para apresentar sua empresa, divulgar uma oferta ou organizar seus produtos.</p>
+      <div class="acoes-hero">
+        <a class="acao" href="#vitrine">Explorar exemplos <span aria-hidden="true">↓</span></a>
+        <a class="explorar" href="#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="esboco">
-      <div class="legenda-demo"><span>Demonstração · Estúdio fictício</span><button type="button" class="repetir" hidden>Rever montagem <span aria-hidden="true">↻</span></button></div>
-      <div class="origem" aria-hidden="true"><img class="estatica" src={banco} width="1536" height="1024" alt=""></div>
-    </div>
-  </div>
-</section>
-
-<section id="demonstracao" tabindex="-1" aria-labelledby="titulo-projeto">
-  <div class="projeto">
-  <div class="encaixe">
+      <div class="legenda-demo">
+        <span>Vão <span aria-hidden="true">/</span> Catálogo fictício</span>
+        <button class="pular-montagem" type="button" hidden>Pular montagem</button>
+        <button type="button" class="repetir" hidden>Rever montagem <span aria-hidden="true">↻</span></button>
+      </div>
+      <div class="area-montagem" aria-hidden="true">
+        <div class="origem"></div>
+        <div class="encaixe">
     <div class="trajeto">
       <div class="palco"><div class="planos">
         <div class="guia" aria-hidden="true">
@@ -104,12 +104,8 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
       </div></div>
     </div>
   </div>
-  <div class="introducao-projeto"><div><p class="tipo">Demonstração · Estúdio fictício</p><h2 id="titulo-projeto">Vão <span>/</span> Objetos de madeira</h2></div>
-    <p>Veja o Banco Dobra em detalhe ou explore as peças e os acabamentos da coleção.</p></div>
-  <div class="ferramentas"><div class="vistas" role="group" aria-label="Enquadramento da peça" hidden>
-    <button type="button" aria-pressed="true" data-vista="inteira">Peça inteira</button><button type="button" aria-pressed="false" data-vista="detalhe">Ver detalhe</button>
-  </div><a class="voltar" href="#colecao">Explorar a coleção ↓</a></div>
+      </div>
+    </div>
   </div>
-  <Catalogo />
 </section>
 <i class="ponta" aria-hidden="true" hidden></i>

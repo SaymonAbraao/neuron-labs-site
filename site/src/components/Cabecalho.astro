@@ -1,10 +1,10 @@
 ---
 import logo from '../../estudos/ativos/neuron-labs-logo.png?url';
 const links = [
-  ['Demonstração', '#demonstracao'],
-  ['Serviços', '#servicos'],
+  ['Soluções', '#servicos'],
+  ['Vitrine', '#vitrine'],
   ['Processo', '#processo'],
-  ['Sobre', '#sobre']
+  ['Estúdio', '#sobre']
 ];
 ---
 <a class="skip" href="#oferta">Pular para o conteúdo</a>
@@ -16,7 +16,7 @@ const links = [
       <summary>Menu</summary>
       <div class="links-menu">{links.map(([texto, href]) => <a href={href}>{texto}</a>)}</div>
     </details>
-    <a href="#contato">Meu projeto</a>
+    <a href="#contato">Meu projeto <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 <script>
@@ -43,6 +43,7 @@ const links = [
   });
 </script>
 <style>
+  nav > a { gap:.3rem; }
   .links-largos { display:flex; gap:clamp(1.25rem,2.6vw,3rem); }
   .menu { display:none; position:relative; z-index:8; }
   @media(max-width:760px) {

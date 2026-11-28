@@ -1,0 +1,84 @@
+.fecho-estudio, .fecho-duvidas, .fecho-contato {
+  padding:clamp(3.15rem,6vw,5.5rem) var(--gutter);
+  scroll-margin-top:1rem;
+  outline-offset:-5px;
+}
+.fecho-miolo {
+  max-width:76rem;
+  margin-inline:auto;
+  display:grid;
+  gap:clamp(2.5rem,6vw,6rem);
+}
+.fecho-estudio { background:var(--blue); color:var(--warm); }
+.estudo-miolo { grid-template-columns:1.04fr 1fr; align-items:center; }
+.fecho-nome { font-size:1.12rem; font-weight:650; letter-spacing:-.025em; }
+.fecho-chamada, .fecho-titulo {
+  font-weight:650;
+  letter-spacing:-.055em;
+  line-height:1.02;
+  text-wrap:balance;
+}
+.fecho-chamada { font-size:clamp(2.25rem,4.15vw,4rem); margin-top:.85rem; }
+.fecho-texto { max-width:50ch; font-size:clamp(1.05rem,1.35vw,1.24rem); line-height:1.53; }
+.fecho-texto p + p { margin-top:1rem; }
+.fecho-duvidas { background:var(--warm); color:var(--navy); }
+.duvidas-miolo { grid-template-columns:.8fr 1.5fr; align-items:start; }
+.fecho-titulo { font-size:clamp(2.45rem,4.85vw,4.7rem); margin:0; }
+.fecho-perguntas { border-top:1px solid #a7adb8; }
+.fecho-perguntas details { border-bottom:1px solid #a7adb8; }
+.fecho-perguntas summary {
+  cursor:pointer;
+  list-style:none;
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.2rem;
+  padding:1rem 0;
+  font-size:clamp(1.04rem,1.35vw,1.3rem);
+  line-height:1.3;
+  letter-spacing:-.025em;
+  font-weight:625;
+}
+.fecho-perguntas summary::-webkit-details-marker { display:none; }
+.fecho-perguntas summary svg { flex:none; }
+.fecho-perguntas details[open] summary { color:var(--blue); }
+.fecho-perguntas details[open] svg { transform:rotate(180deg); }
+.fecho-perguntas details p { padding:0 1.75rem 1.1rem 0; max-width:65ch; color:#38445a; }
+.fecho-contato { background:var(--navy); color:var(--warm); }
+.contato-miolo { grid-template-columns:.95fr 1.05fr; align-items:start; }
+.fecho-aviso { margin-top:1.3rem; max-width:40ch; font-size:clamp(1rem,1.3vw,1.18rem); color:#d7dfeb; }
+.fecho-briefing, #briefing-sistema { scroll-margin-top:1.2rem; }
+.fecho-briefing label, .brief-revisao dt {
+  display:block;
+  font-size:1rem;
+  font-weight:620;
+  line-height:1.4;
+}
+.fecho-briefing :is(textarea, select) {
+  font:inherit;
+  line-height:1.4;
+  width:100%;
+  display:block;
+  min-height:48px;
+  color:var(--navy);
+  background:var(--warm);
+  border:1px solid transparent;
+  border-radius:.27rem;
+  padding:.68rem .85rem;
+  margin:.4rem 0 1.05rem;
+}
+.fecho-briefing textarea { resize:vertical; }
+.fecho-briefing textarea::placeholder { color:#49566b; }
+.fecho-briefing :is(button, select, textarea):focus-visible { outline-color:var(--cyan); }
+.fecho-briefing .acao { min-height:48px; margin-top:.35rem; }
+.brief-revisao h3 { font-size:clamp(1.55rem,2vw,2rem); line-height:1.15; margin:0; }
+.brief-revisao dl { margin:1rem 0; }
+.brief-revisao dt { font-size:.9rem; color:#c1cede; margin:1rem 0 .3rem; }
+.brief-revisao dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:760px) {
+  .fecho-miolo { grid-template-columns:minmax(0,1fr); gap:1.75rem; }
+  .fecho-chamada { max-width:17ch; }
+  .fecho-texto { max-width:60ch; }
+  .fecho-contato .fecho-titulo { max-width:15ch; }
+}

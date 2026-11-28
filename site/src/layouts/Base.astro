@@ -3,8 +3,12 @@ import '../styles/abertura.css';
 import fonte from '../../estudos/ativos/InterVariable.woff2?url';
 import icone from '../../estudos/montagem/icone.png?url';
 
-const titulo = 'Neuron Labs · Sites sob medida para empresas';
-const descricao = 'Sites institucionais, catálogos e páginas de serviços sob medida. Conheça o processo da Neuron Labs e explore uma demonstração de catálogo de mobiliário.';
+interface Props { titulo?: string; descricao?: string; montagem?: boolean }
+const {
+  titulo = 'Neuron Labs · Sites sob medida para empresas',
+  descricao = 'Criação de sites institucionais, landing pages e catálogos para empresas. Explore os conceitos, compare o processo e prepare o briefing do seu projeto.',
+  montagem = false
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,12 +26,12 @@ const descricao = 'Sites institucionais, catálogos e páginas de serviços sob 
     <meta property="og:description" content={descricao} />
     <link rel="icon" type="image/png" href={icone} />
     <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin="anonymous" />
-    <script is:inline>
+    {montagem && <script is:inline>
       if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         document.documentElement.classList.add('preparar');
         setTimeout(() => document.documentElement.classList.remove('preparar'), 5500);
       }
-    </script>
+    </script>}
   </head>
   <body id="inicio">
     <slot />

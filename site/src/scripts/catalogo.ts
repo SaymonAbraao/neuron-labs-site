@@ -21,6 +21,7 @@ function mostrarFoto() {
   legenda.textContent = ampliada ? selecionada.detalhe : 'Vista da peça';
   zoom.firstChild!.textContent = ampliada ? 'Ver peça inteira ' : 'Ampliar detalhe ';
   zoom.querySelector('span')!.textContent = ampliada ? '−' : '＋';
+  pagina.querySelector('.produto-orcamento')!.textContent = selecionada.nome + ' · ' + acabamento;
   status.textContent = selecionada.nome + ', ' + acabamento.toLowerCase() + '. ' + legenda.textContent + '.';
 }
 

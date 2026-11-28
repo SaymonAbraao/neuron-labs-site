@@ -1,6 +1,6 @@
 (() => {
   const one = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
-  const project = one('.projeto');
+  const palco = one('.area-montagem');
   const origin = one('.origem');
   const dock = one('.encaixe');
   const travel = one('.trajeto');
@@ -16,11 +16,13 @@
     clearTimeout(introEnd);
     root.classList.remove('preparar', 'em-intro');
     if (document.activeElement === skipIntro) {
+      replay.hidden = reduced.matches;
       const box = replay.getBoundingClientRect();
       const replayVisible = !reduced.matches && box.top >= 0 && box.bottom <= window.innerHeight;
       (replayVisible ? replay : one('#oferta')).focus({preventScroll:true});
     }
     skipIntro.hidden = true;
+    replay.hidden = reduced.matches;
   }
 
   // Os dois espaços permanecem no fluxo. Só a cópia visual muda de posição.
@@ -41,17 +43,16 @@
   function measure() {
     const start = origin.getBoundingClientRect();
     const end = dock.getBoundingClientRect();
-    const hero = one('.abertura').getBoundingClientRect();
-    // O mesmo catálogo começa no centro da área azul visível e termina em origem.
-    const visibleBottom = Math.min(window.innerHeight, hero.bottom + window.scrollY);
-    const centerY = (Math.max(0, hero.top + window.scrollY) + visibleBottom) / 2;
-    const centerX = (hero.left + hero.right) / 2;
+    // O desenho parte do centro da amostra; a oferta ocupa uma coluna independente.
+    const area = palco.getBoundingClientRect();
+    const centerX = area.left + area.width / 2;
+    const centerY = area.top + area.height / 2;
     travel.style.setProperty('--centro-x', (centerX - start.left - start.width / 2) * end.width / start.width + 'px');
-    travel.style.setProperty('--centro-y', (centerY - start.top - window.scrollY - start.height / 2) * end.height / start.height + 'px');
+    travel.style.setProperty('--centro-y', (centerY - start.top - start.height / 2) * end.height / start.height + 'px');
     geometry = {
       dx: start.left - end.left, dy: start.top - end.top,
       scaleX: start.width / end.width, scaleY: start.height / end.height,
-      distance: Math.max(1, Math.min(project.getBoundingClientRect().top + window.scrollY, document.documentElement.scrollHeight - window.innerHeight))
+      distance: Math.max(1, Math.min(area.height * .8, window.innerHeight * .45))
     };
     paint();
   }
@@ -67,22 +68,17 @@
     void travel.offsetWidth;
     root.classList.add('em-intro');
     skipIntro.hidden = false;
+    replay.hidden = true;
     document.dispatchEvent(new Event('iniciomontagem'));
     // A remoção normal vem do último keyframe. O prazo também cobre animações desativadas.
     introEnd = setTimeout(finishIntro, 5500);
   }
 
-  // Com movimento reduzido, a abertura fica estática e o catálogo continua acessível na seção.
-  const stillSheet = one('.folha').cloneNode(true) as HTMLElement;
-  stillSheet.hidden = true;
-  origin.append(stillSheet);
   function setMotion() {
     const isStatic = reduced.matches;
     document.body.classList.toggle('movimento', !isStatic);
     if (isStatic && document.activeElement === replay) one('#oferta').focus({preventScroll:true});
     replay.hidden = isStatic;
-    one('.estatica').hidden = isStatic;
-    stillSheet.hidden = !isStatic;
     if (isStatic) {
       finishIntro();
       travel.style.removeProperty('transform');
@@ -105,8 +101,8 @@
     });
   });
   setMotion();
-  one('.convite').addEventListener('animationend', event => {
-    if (event.animationName === 'entrar-oferta') finishIntro();
+  one('.palco').addEventListener('animationend', event => {
+    if (event.animationName === 'sair-do-centro') finishIntro();
   });
   skipIntro.addEventListener('click', finishIntro);
   document.addEventListener('keydown', event => {
@@ -120,17 +116,5 @@
     assemble();
     skipIntro.focus({preventScroll:true});
   });
-
-  one('.vistas').hidden = false;
-  const views = [...document.querySelectorAll<HTMLButtonElement>('[data-vista]')];
-  views.forEach(button => button.addEventListener('click', () => {
-    const detail = button.dataset.vista === 'detalhe';
-    dock.classList.toggle('detalhe', detail);
-    one('.encaixe .tipo-vista').textContent = detail ? 'Detalhe da madeira' : 'Vista da peça';
-    one<HTMLImageElement>('.encaixe .peca').alt = detail
-      ? 'Detalhe ampliado dos veios e da junção das bases do banco'
-      : 'Banco de madeira com assento curvo e duas bases entrelaçadas';
-    views.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  }));
 
 })();

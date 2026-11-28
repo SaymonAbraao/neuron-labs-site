@@ -1,0 +1,94 @@
+---
+import '../styles/fechamento.css';
+
+const duvidas = [
+  {
+    pergunta: 'Preciso ter os textos e as fotos prontos?',
+    resposta: 'Podemos começar com o material que sua empresa já usa para vender. Juntos, identificamos o que pode entrar no site e o que ainda precisa ser produzido. Redação, fotografia e adaptação de conteúdo entram na proposta conforme a necessidade.',
+  },
+  {
+    pergunta: 'O que define o prazo e o preço?',
+    resposta: 'Desenhar uma página de campanha exige um trabalho diferente de organizar um catálogo com filtros. Quantidade de páginas, conteúdo disponível, integrações e etapas de aprovação orientam a estimativa. Você recebe o escopo e as condições para decidir antes de começar.',
+  },
+  {
+    pergunta: 'Já tenho site e domínio. O que dá para aproveitar?',
+    resposta: 'Avaliamos as páginas, os endereços que seus clientes já usam e os acessos ao domínio e à hospedagem. A proposta indica quais conteúdos podem ser reaproveitados, quais links precisam de redirecionamento e como planejar a troca de site.',
+  },
+  {
+    pergunta: 'Como funcionam as atualizações depois da entrega?',
+    resposta: 'Antes da entrega, combinamos quem ficará responsável por trocar textos, imagens e ofertas. Se sua equipe precisa editar com frequência, avaliamos uma área de edição. Manutenção e melhorias futuras têm escopo combinado à parte.',
+  },
+];
+
+const tipos = [
+  { valor: 'institucional', nome: 'Site institucional', pergunta: 'Quais serviços o visitante precisa conhecer antes de pedir um orçamento?', exemplo: 'Queremos explicar a instalação e a manutenção para quem ainda não conhece a empresa.' },
+  { valor: 'landing', nome: 'Landing page', pergunta: 'Qual oferta a página vai apresentar e como o visitante poderá demonstrar interesse?', exemplo: 'Vamos divulgar um curso e queremos que o visitante conheça o programa antes de pedir informações.' },
+  { valor: 'catalogo', nome: 'Catálogo de produtos', pergunta: 'Como o cliente escolhe um produto e o que precisa informar no pedido?', exemplo: 'Ele escolhe a categoria, consulta a ficha e indica a quantidade para orçamento.' },
+  { valor: 'sistema', nome: 'Sistema web sob consulta', pergunta: 'Que tarefa sua equipe precisa acompanhar e quem participa dela?', exemplo: 'O atendimento registra uma solicitação e o time técnico acompanha o andamento.' },
+  { valor: 'a-definir', nome: 'Ainda estou definindo', pergunta: 'Que pergunta ou pedido seus clientes fazem com mais frequência?', exemplo: 'Eles querem saber se atendemos a região deles antes de marcar uma visita.' },
+];
+---
+
+<section class="fecho-estudio" id="sobre" tabindex="-1" aria-labelledby="titulo-estudio">
+  <div class="fecho-miolo estudo-miolo">
+    <div>
+      <h2 class="fecho-nome" id="titulo-estudio">O estúdio</h2>
+      <p class="fecho-chamada">O que seus clientes perguntam antes de escolher?</p>
+    </div>
+    <div class="fecho-texto">
+      <p>Na Neuron Labs, usamos as conversas do seu atendimento para decidir o que entra no site e em que ordem.</p>
+      <p>“Vocês consertam esse modelo na minha região?” Para uma assistência técnica, essa pergunta vira uma lista de equipamentos atendidos e uma consulta à área de cobertura. O pedido de visita vem logo depois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fecho-duvidas" id="faq" tabindex="-1" aria-labelledby="titulo-faq">
+  <div class="fecho-miolo duvidas-miolo">
+    <h2 class="fecho-titulo" id="titulo-faq">Dúvidas sobre o projeto</h2>
+    <div class="fecho-perguntas">
+      {duvidas.map(({ pergunta, resposta }, i) => (
+        <details open={i === 0}>
+          <summary>{pergunta}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="m3 6 6 6 6-6" stroke="currentColor" stroke-width="1.7" /></svg></summary>
+          <p>{resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="fecho-contato" id="contato" tabindex="-1" aria-labelledby="titulo-contato">
+  <div class="fecho-miolo contato-miolo">
+    <div>
+      <h2 class="fecho-titulo" id="titulo-contato">Vamos falar do seu projeto?</h2>
+      <p class="fecho-aviso" id="aviso-briefing">Nesta prévia, você pode preparar o briefing e revisar suas respostas aqui. O canal de atendimento ainda aguarda confirmação. As respostas ficam apenas nesta página.</p>
+    </div>
+    <div id="briefing" tabindex="-1" class="fecho-briefing" role="group" aria-label="Briefing do projeto" aria-describedby="aviso-briefing">
+      <div id="briefing-sistema" tabindex="-1">
+        <div class="brief-campos">
+          <label for="tipo-projeto">Tipo de projeto</label>
+          <select id="tipo-projeto" aria-controls="pergunta-projeto objetivo-projeto">
+            {tipos.map(tipo => <option value={tipo.valor} data-pergunta={tipo.pergunta} data-exemplo={tipo.exemplo}>{tipo.nome}</option>)}
+          </select>
+          <label for="negocio-projeto">O que sua empresa faz e para quem?</label>
+          <textarea id="negocio-projeto" rows="2" maxlength="1400" required placeholder="Descreva o seu trabalho e o público que você atende."></textarea>
+          <label for="objetivo-projeto" id="pergunta-projeto">O que você gostaria que o site permitisse fazer?</label>
+          <textarea id="objetivo-projeto" rows="3" maxlength="2000" required placeholder="Qual é o objetivo do projeto?"></textarea>
+          <button type="button" class="acao revisar-briefing" hidden>Revisar briefing</button>
+          <noscript><p>Você pode preencher as respostas e copiá-las para guardar suas ideias.</p></noscript>
+        </div>
+        <div class="brief-revisao" hidden>
+          <h3 tabindex="-1">Seu briefing</h3>
+          <dl>
+            <dt>Tipo de projeto</dt><dd data-resumo="tipo"></dd>
+            <dt>O que sua empresa faz e para quem?</dt><dd data-resumo="negocio"></dd>
+            <dt data-resumo="pergunta"></dt><dd data-resumo="objetivo"></dd>
+          </dl>
+          <button type="button" class="acao editar-briefing">Editar respostas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/fechamento';
+</script>
