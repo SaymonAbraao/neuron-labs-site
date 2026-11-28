@@ -29,7 +29,17 @@ const {
     {montagem && <script is:inline>
       if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         document.documentElement.classList.add('preparar');
-        setTimeout(() => document.documentElement.classList.remove('preparar'), 5500);
+        // Se a pessoa começa a navegar antes de o módulo carregar, respeite essa escolha.
+        const antesDaEntrada = new AbortController();
+        const liberar = () => {
+          document.documentElement.classList.remove('preparar');
+          antesDaEntrada.abort();
+        };
+        for (const evento of ['keydown', 'pointerdown', 'wheel', 'scroll', 'focusin']) {
+          window.addEventListener(evento, liberar, { passive: true, signal: antesDaEntrada.signal });
+        }
+        document.addEventListener('iniciomontagem', () => antesDaEntrada.abort(), { once: true });
+        setTimeout(liberar, 1800);
       }
     </script>}
   </head>

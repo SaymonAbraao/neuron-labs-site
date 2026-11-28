@@ -1,8 +1,14 @@
 ---
+import '../styles/storyboard.css';
 import banco from '../../estudos/ativos/banco-dobra.webp?url';
 ---
-<section class="abertura" aria-labelledby="oferta">
+<section class="abertura abertura-storyboard" aria-labelledby="oferta">
   <div class="hero-layout">
+    <div class="legenda-demo">
+        <span>Vão <span aria-hidden="true">/</span> Catálogo fictício</span>
+        <button class="pular-montagem" type="button" hidden>Pular montagem</button>
+        <button type="button" class="repetir" hidden>Rever montagem <span aria-hidden="true">↻</span></button>
+      </div>
     <div class="convite">
       <h1 id="oferta" tabindex="-1">Sites sob medida para empresas<span>.</span></h1>
       <p>Do primeiro esboço ao site no ar, a Neuron Labs desenha e desenvolve páginas para apresentar sua empresa, divulgar uma oferta ou organizar seus produtos.</p>
@@ -12,18 +18,12 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
       </div>
     </div>
     <div class="esboco">
-      <div class="legenda-demo">
-        <span>Vão <span aria-hidden="true">/</span> Catálogo fictício</span>
-        <button class="pular-montagem" type="button" hidden>Pular montagem</button>
-        <button type="button" class="repetir" hidden>Rever montagem <span aria-hidden="true">↻</span></button>
-      </div>
       <div class="area-montagem" aria-hidden="true">
-        <div class="origem"></div>
         <div class="encaixe">
     <div class="trajeto">
       <div class="palco"><div class="planos">
         <div class="guia" aria-hidden="true">
-          <svg viewBox="0 0 840 480" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="desenho-vao" viewBox="0 0 840 480" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <g data-traco="estrutura">
               <path pathLength="1" d="M18 466V14H822V466Z" stroke-width=".8" opacity=".65"/>
               <path pathLength="1" d="M29 84H811"/>
@@ -92,7 +92,20 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
             </g>
           </svg>
         </div>
-        <div class="papel" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="papel">
+          <svg class="tinta" viewBox="0 0 840 480" preserveAspectRatio="none">
+            <path pathLength="1" d="M92 70L-65 48L900 47Q938 49 901 134L-65 139Q-110 143 -65 225L902 231Q946 235 900 325L-65 322Q-112 328 -65 413L902 422Q942 426 900 502L-65 503"/>
+          </svg>
+          <svg class="trama-papel" viewBox="0 0 840 480" preserveAspectRatio="none">
+            <use href="#desenho-vao" width="840" height="480"/>
+          </svg>
+        </div>
+        <div class="gesto-cor">
+          <span class="amostras-cor"><i></i><i></i><i></i></span>
+          <svg class="cursor-cena" viewBox="0 0 26 34" fill="none">
+            <path d="M2 2v25l6.8-6.4 5.2 10.5 5.1-2.5-5.3-10.2 9-.4L2 2Z" fill="#08112a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <figure class="folha">
           <div class="folha-cab"><span>Vão</span><span>Estúdio de objetos</span></div>
           <div class="folha-miolo">
@@ -108,4 +121,3 @@ import banco from '../../estudos/ativos/banco-dobra.webp?url';
     </div>
   </div>
 </section>
-<i class="ponta" aria-hidden="true" hidden></i>

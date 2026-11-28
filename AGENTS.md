@@ -11,7 +11,7 @@ Trabalhe nesta pasta. Preserve os originais em `Logo:identidade-visual/`. A past
 ## Fluxo
 
 1. Arquitetura e UX trabalham em paralelo. O coordenador fecha estrutura, oferta e texto.
-2. Carregue a skill local frontend-app-builder antes da direção visual. As duas primeiras pranchas foram avaliadas. A abertura aprovada é o protótipo de montagem do commit 91c5abc. Mantenha o estudo separado da página institucional e preserve a sequência, o efeito rígido do cursor e o encaixe na rolagem.
+2. Carregue a skill local frontend-app-builder antes da direção visual. Mantenha o estudo de 91c5abc separado da página institucional. Na home, o esboço central recebe a cor escolhida pelo cursor cenográfico e depois as letras, as linhas e a foto. As placas se separam e revelam a oferta. Preserve a inclinação rígida ao mouse e a rolagem natural, que pode encerrar a entrada.
 3. Após a escolha, use a direção aprovada, imagens originais da marca e tipografia Inter. Confirme o destino do contato antes de ativar o CTA. Identifique toda demonstração fictícia junto da peça.
 4. Na implementação, um revisor independente lê o diff e QA usa frontend-testing-debugging para verificar tipos, build, console, links, teclado/foco, contraste, movimento reduzido e as telas a 390 e 1440 px. Registre o que foi observado e as correções.
 

@@ -20,6 +20,14 @@ const links = [
   </nav>
 </header>
 <script>
+  const cabecalho = document.querySelector<HTMLElement>('.cabecalho')!;
+  function atualizarFundo() {
+    cabecalho.classList.toggle('em-rolagem', window.scrollY > 8);
+  }
+  atualizarFundo();
+  window.addEventListener('pageshow', atualizarFundo);
+  window.addEventListener('scroll', atualizarFundo, {passive:true});
+
   const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
   const gatilho = menu.querySelector('summary')!;
   menu.addEventListener('keydown', event => {
@@ -43,13 +51,42 @@ const links = [
   });
 </script>
 <style>
+  :global(html:has(.cabecalho)) {
+    --altura-cabecalho:clamp(4.5rem,6vw,6rem);
+    scroll-padding-top:calc(var(--altura-cabecalho) + .65rem);
+  }
+  .skip { position:fixed; z-index:31; }
+  .cabecalho {
+    position:sticky;
+    top:0;
+    z-index:30;
+    height:var(--altura-cabecalho);
+    color:var(--navy);
+    background:var(--warm);
+  }
+  .cabecalho.em-rolagem {
+    box-shadow:0 1px 0 rgb(8 17 42 / .17);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    .cabecalho.em-rolagem {
+      background:rgb(248 242 242 / .93);
+      -webkit-backdrop-filter:blur(10px);
+      backdrop-filter:blur(10px);
+    }
+  }
   nav > a { gap:.3rem; }
   .links-largos { display:flex; gap:clamp(1.25rem,2.6vw,3rem); }
   .menu { display:none; position:relative; z-index:8; }
   @media(max-width:760px) {
+    :global(html:has(.cabecalho)) { --altura-cabecalho:4.1rem; }
     .links-largos { display:none; }
     .menu { display:block; }
     summary { cursor:pointer; padding:.75rem .3rem; min-height:44px; font-weight:560; font-size:.88rem; }
-    .links-menu { position:absolute; top:100%; right:0; width:max-content; display:grid; padding:.5rem 1.25rem; background:var(--warm); color:var(--navy); border:1px solid var(--navy); }
+    .links-menu { position:absolute; top:100%; right:0; width:max-content; max-height:calc(100dvh - var(--altura-cabecalho)); overflow:auto; display:grid; padding:.5rem 1.25rem; background:var(--warm); color:var(--navy); border:1px solid var(--navy); }
+  }
+  @media (scripting:none) and (max-width:760px) {
+    :global(html:has(.cabecalho .menu[open])) {
+      scroll-padding-top:calc(var(--altura-cabecalho) + 13rem);
+    }
   }
 </style>
