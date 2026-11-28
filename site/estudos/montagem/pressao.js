@@ -1,15 +1,13 @@
-// O ponteiro é filtrado no tempo. O mapa desloca pixels apenas perto da ponta.
+// A distância ao centro define a inclinação das placas em torno do mesmo apoio.
 (() => {
   const planes = document.querySelector('.planos');
   const travel = document.querySelector('.trajeto');
   const tip = document.querySelector('.ponta');
-  const map = document.querySelector('#zona-pressao');
-  const displacement = document.querySelector('#relevo');
   const enabled = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   let active = false;
   let frame = 0;
   let last = 0;
-  let bounds, width, height;
+  let bounds;
   let x = 0, y = 0, targetX = 0, targetY = 0, load = 0;
 
   function reset() {
@@ -21,7 +19,6 @@
     planes.classList.remove('pressionado');
     planes.style.removeProperty('--peso-x');
     planes.style.removeProperty('--peso-y');
-    displacement.setAttribute('scale', '0');
   }
 
   function tick(now) {
@@ -33,14 +30,10 @@
     load += ((active ? 1 : 0) - load) * (1 - Math.exp(-step / 100));
     if (!active && load < .008) return reset();
 
-    const u = (x - bounds.left) / bounds.width;
-    const v = (y - bounds.top) / bounds.height;
-    const radius = width * .22;
-    map.setAttribute('x', (u * width - radius).toFixed(1));
-    map.setAttribute('y', (v * height - radius).toFixed(1));
-    displacement.setAttribute('scale', (load * width * .047).toFixed(2));
-    planes.style.setProperty('--peso-x', ((u - .5) * 5 * load).toFixed(2) + 'deg');
-    planes.style.setProperty('--peso-y', ((.5 - v) * 5 * load).toFixed(2) + 'deg');
+    const u = Math.max(0, Math.min(1, (x - bounds.left) / bounds.width));
+    const v = Math.max(0, Math.min(1, (y - bounds.top) / bounds.height));
+    planes.style.setProperty('--peso-x', ((u - .5) * 6 * load).toFixed(2) + 'deg');
+    planes.style.setProperty('--peso-y', ((.5 - v) * 6 * load).toFixed(2) + 'deg');
     tip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
     const moving = Math.abs(x - targetX) + Math.abs(y - targetY) > .18;
     frame = (!active || moving || load < .998) ? requestAnimationFrame(tick) : 0;
@@ -60,11 +53,6 @@
       bounds = travel.getBoundingClientRect();
       if (!load) { x = targetX; y = targetY; }
       active = true;
-      width = planes.clientWidth;
-      height = planes.clientHeight;
-      const size = width * .44;
-      map.setAttribute('width', size);
-      map.setAttribute('height', size);
       tip.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       tip.hidden = false;
       planes.classList.add('pressionado');

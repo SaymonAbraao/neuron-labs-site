@@ -146,16 +146,6 @@
     </section>
   </main>
   <i class="ponta" aria-hidden="true" hidden></i>
-  <svg class="definicoes" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="pressao-local" x="-32%" y="-42%" width="152%" height="162%" color-interpolation-filters="sRGB">
-        <feFlood flood-color="#808080" result="neutro"/>
-        <feImage id="zona-pressao" href="relevo.png" x="0" y="0" width="1" height="1" result="toque"/>
-        <feMerge result="mapa"><feMergeNode in="neutro"/><feMergeNode in="toque"/></feMerge>
-        <feDisplacementMap id="relevo" in="SourceGraphic" in2="mapa" xChannelSelector="R" yChannelSelector="G" scale="0"/>
-      </filter>
-    </defs>
-  </svg>
   <dialog aria-labelledby="titulo-brief"><button type="button" class="fechar">Fechar</button><div class="corpo-dialogo"></div></dialog>
 </body>
 </html>
