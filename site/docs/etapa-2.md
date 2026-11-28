@@ -1,6 +1,6 @@
 # Duas propostas de abertura
 
-**Estado: pendentes de escolha por Saymon.** As pranchas mostram a primeira tela de cada direção. Cada uma usa a mesma peça conceitual, o Banco Dobra do estúdio fictício Vão. Isso permite comparar a hierarquia comercial da Neuron Labs com o mesmo conteúdo visual.
+**Histórico.** Saymon considerou A e B básicas e pediu uma abertura com movimento. A [revisão navegável](etapa-2-movimento.md) aguarda aprovação. As pranchas mostram a primeira tela de cada direção. Cada uma usa a mesma peça conceitual, o Banco Dobra do estúdio fictício Vão. Isso permite comparar a hierarquia comercial da Neuron Labs com o mesmo conteúdo visual.
 
 | Direção | Desktop · 1440 × 900 | Celular · 390 × 844 |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 
 “Seu negócio, em um site sob medida.” A oferta, o botão azul e a peça de demonstração dividem uma abertura em Soft Warm. A coluna direita apresenta um exemplo de hierarquia para um catálogo de mobiliário, da assinatura Vão ao nome da peça. No celular, o botão aparece antes da imagem.
 
-**Recomendação comercial: A.** O visitante lê o que pode contratar já no título, vê o exemplo na mesma tela e encontra um próximo passo com um rótulo específico.
+**Recomendação na primeira rodada: A.** O visitante lê o que pode contratar já no título, vê o exemplo na mesma tela e encontra um próximo passo com um rótulo específico.
 
 ## B · Catálogo em destaque
 

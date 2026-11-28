@@ -11,7 +11,7 @@ Trabalhe nesta pasta. Preserve os originais em `Logo:identidade-visual/`. A past
 ## Fluxo
 
 1. Arquitetura e UX trabalham em paralelo. O coordenador fecha estrutura, oferta e texto.
-2. Carregue a skill local frontend-app-builder antes da direção visual. Gere as primeiras telas em desktop e celular e espere a escolha de Saymon.
+2. Carregue a skill local frontend-app-builder antes da direção visual. As duas primeiras pranchas foram avaliadas. A revisão em curso é um protótipo navegável da abertura e da passagem ao primeiro projeto. Aguarde a aprovação de Saymon antes de ampliar a implementação.
 3. Após a escolha, use a direção aprovada, imagens originais da marca e tipografia Inter. Confirme o destino do contato antes de ativar o CTA. Identifique toda demonstração fictícia junto da peça.
 4. Na implementação, um revisor independente lê o diff e QA usa frontend-testing-debugging para verificar tipos, build, console, links, teclado/foco, contraste, movimento reduzido e as telas a 390 e 1440 px. Registre o que foi observado e as correções.
 

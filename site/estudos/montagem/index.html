@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#145ea8">
+  <meta name="description" content="Uma demonstração da Neuron Labs que transforma estrutura, fotografia e tipografia em um site sob medida.">
+  <meta name="robots" content="noindex">
+  <title>Sites sob medida · Neuron Labs</title>
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="preload" href="../ativos/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estudo.css">
+  <script src="montagem.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#oferta">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <a class="marca" aria-label="Neuron Labs, início" href="#inicio"><img src="../ativos/neuron-labs-logo.png" width="1935" height="658" alt="Neuron Labs"></a>
+    <nav aria-label="Principal"><a href="#demonstracao">Demonstração</a><a href="#briefing" class="brief-link">Meu projeto</a></nav>
+  </header>
+  <main class="experiencia">
+    <section class="abertura" aria-labelledby="oferta">
+      <div class="hero-layout">
+        <div class="convite">
+          <h1 id="oferta" tabindex="-1">Sites feitos<br>sob medida<span>.</span></h1>
+          <p>Da primeira ideia à página pronta. Criamos sites que mostram o que sua empresa faz e abrem caminho para uma conversa.</p>
+          <div class="acoes-hero"><a class="acao brief-link" href="#briefing">Conversar sobre meu site</a><a class="explorar" href="#demonstracao">Ver demonstração <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <div class="esboco">
+          <div class="legenda-demo"><span>Demonstração · Estúdio fictício</span><button type="button" class="repetir" hidden>Rever montagem <span aria-hidden="true">↻</span></button></div>
+          <div class="origem" aria-hidden="true"><img class="estatica" src="../ativos/banco-dobra.webp" width="1536" height="1024" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projeto" id="demonstracao" tabindex="-1" aria-labelledby="titulo-projeto">
+      <div class="encaixe">
+        <div class="trajeto">
+          <div class="planos">
+            <div class="guia" aria-hidden="true">
+              <svg viewBox="0 0 840 480" preserveAspectRatio="none" fill="none">
+                <path class="tracado" d="M16 457V24L818 454V24" />
+                <g class="wire"><path d="M42 60h756M42 82h756M42 112h246v265H42zm282 0h474v265H324zm0 0 474 265m0-265L324 377M42 402h756M42 418h105"/>
+                <circle cx="16" cy="457" r="6"/><circle cx="818" cy="24" r="6"/></g>
+              </svg>
+            </div>
+            <div class="papel" aria-hidden="true"><i></i><i></i><i></i></div>
+            <figure class="folha">
+              <div class="folha-cab"><span>Vão</span><span>Estúdio de objetos</span></div>
+              <div class="folha-miolo">
+                <div class="descricao-peca"><span>Coleção de madeira</span><strong>Banco<br>Dobra</strong><i aria-hidden="true"></i></div>
+                <div class="janela-foto"><img class="peca" src="../ativos/banco-dobra.webp" width="1536" height="1024" alt="Banco de madeira com assento curvo e duas bases entrelaçadas"></div>
+              </div>
+              <figcaption><span>Vão <i>/</i> Mobiliário</span><span class="tipo-vista">Vista da peça</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="introducao-projeto"><div><p class="tipo">Demonstração · Estúdio fictício</p><h2 id="titulo-projeto">Vão <span>/</span> Objetos de madeira</h2></div>
+        <p>Um catálogo para ver a peça inteira e chegar perto do desenho da madeira.</p></div>
+      <div class="ferramentas"><div class="vistas" role="group" aria-label="Enquadramento da peça" hidden>
+        <button type="button" aria-pressed="true" data-vista="inteira">Peça inteira</button><button type="button" aria-pressed="false" data-vista="detalhe">Ver detalhe</button>
+      </div><a class="voltar" href="#inicio">Voltar ao início ↑</a></div>
+    </section>
+
+    <section id="briefing" class="briefing" aria-labelledby="titulo-brief">
+      <div class="brief-conteudo">
+        <h2 id="titulo-brief" tabindex="-1">Vamos preparar seu projeto?</h2>
+        <p>Escreva o que seus clientes precisam encontrar no seu site. Nesta prévia, você pode salvar o rascunho no seu aparelho.</p>
+        <label for="rascunho">O que seu site precisa mostrar?</label>
+        <textarea id="rascunho" rows="4" maxlength="4000" placeholder="Quero apresentar meus serviços e mostrar…"></textarea>
+        <button type="button" class="acao salvar" hidden>Baixar meu rascunho</button>
+        <p class="retorno" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="titulo-brief"><button type="button" class="fechar">Fechar</button><div class="corpo-dialogo"></div></dialog>
+</body>
+</html>
